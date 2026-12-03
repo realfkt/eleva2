@@ -1,0 +1,197 @@
+---
+const navLinks = [
+  { label: "Diagnóstico", href: "#diagnostico" },
+  { label: "Servicios", href: "#servicios" },
+  { label: "Proceso", href: "#proceso" },
+  { label: "Inversión", href: "#inversion" },
+];
+---
+
+<header id="site-header" class="fixed top-0 inset-x-0 z-50">
+  <div class="bg-[#E60000] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-8 flex items-center justify-between text-[11px] sm:text-xs font-mono tracking-wide">
+      <p class="truncate">DIAGNÓSTICO INICIAL 30-60 MIN · CUPOS LIMITADOS ESTE MES</p>
+      <a href="https://wa.me/56900000000" target="_blank" rel="noopener noreferrer" class="font-bold hover:underline shrink-0 ml-4">+56 9 0000 0000</a>
+    </div>
+  </div>
+
+  <nav class="nav-neon-glow bg-[#05070E]" aria-label="Navegación principal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center shrink-0">
+        <img src="/images/logo.png" alt="Eleva2" class="h-8 sm:h-9 w-auto object-contain" />
+      </a>
+
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-white/80">
+        {navLinks.map((link) => (
+          <li>
+            <a href={link.href} class="hover:text-white transition-colors">{link.label}</a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="flex items-center gap-3">
+        <a
+          href="#diagnostico"
+          class="btn-chamfer cta-orbit-btn inline-flex items-center justify-center text-xs sm:text-sm font-semibold"
+        >
+          <span class="btn-chamfer cta-orbit-inner px-4 sm:px-5 py-2.5">
+            Agendar diagnóstico
+          </span>
+        </a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .nav-neon-glow {
+    position: relative;
+    background-color: #05070e;
+  }
+
+  .nav-neon-glow::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba(230, 0, 0, 0.14) 0%,
+      rgba(230, 0, 0, 0.85) 22%,
+      rgba(255, 110, 110, 0.95) 50%,
+      rgba(230, 0, 0, 0.85) 78%,
+      rgba(230, 0, 0, 0.14) 100%
+    );
+    box-shadow:
+      0 0 8px rgba(230, 0, 0, 0.7),
+      0 2px 16px rgba(230, 0, 0, 0.5),
+      0 6px 26px rgba(230, 0, 0, 0.28);
+  }
+
+  .nav-neon-glow::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 3px;
+    pointer-events: none;
+    transform-origin: center;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 160, 160, 0.15) 0%,
+      rgba(255, 90, 90, 0.85) 25%,
+      rgba(255, 220, 220, 1) 50%,
+      rgba(255, 90, 90, 0.85) 75%,
+      rgba(255, 160, 160, 0.15) 100%
+    );
+    filter: blur(2px);
+    animation: neonEdgeSweep 5s ease-in-out infinite;
+  }
+
+  .cta-orbit-btn {
+    position: relative;
+    padding: 2px;
+    background-color: #e60000;
+    overflow: hidden;
+    transition: background-color 0.25s ease, transform 0.12s ease;
+  }
+
+  .cta-orbit-btn::before {
+    content: "";
+    position: absolute;
+    width: 240%;
+    height: 240%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(0deg);
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg 230deg,
+      rgba(230, 0, 0, 0.65) 275deg,
+      rgba(255, 50, 50, 1) 315deg,
+      rgba(255, 200, 200, 1) 340deg,
+      rgba(255, 40, 40, 0.95) 360deg
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .cta-orbit-inner {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background-color: #e60000;
+    color: #ffffff;
+    transition: background-color 0.28s ease, color 0.28s ease;
+  }
+
+  .cta-orbit-btn:hover {
+    background-color: #05070e;
+  }
+
+  .cta-orbit-btn:hover::before {
+    opacity: 1;
+    animation: neonOrbitSpin 1.1s linear infinite;
+  }
+
+  .cta-orbit-btn:hover .cta-orbit-inner {
+    background-color: #05070e;
+    color: #ffffff;
+  }
+
+  .cta-orbit-btn:active {
+    background-color: #05070e;
+    transform: scale(0.98);
+  }
+
+  .cta-orbit-btn:active::before {
+    opacity: 1;
+    animation: neonOrbitSpin 0.75s linear infinite;
+  }
+
+  @keyframes neonOrbitSpin {
+    0% {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+    100% {
+      transform: translate(-50%, -50%) rotate(360deg);
+    }
+  }
+
+  @keyframes neonEdgeSweep {
+    0% {
+      transform: scaleX(0.35);
+      opacity: 0.45;
+    }
+    50% {
+      transform: scaleX(1);
+      opacity: 0.95;
+    }
+    100% {
+      transform: scaleX(0.35);
+      opacity: 0.45;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-neon-glow::after,
+    .cta-orbit-btn:hover::before,
+    .cta-orbit-btn:active::before {
+      animation: none;
+    }
+
+    .cta-orbit-btn,
+    .cta-orbit-inner {
+      transition: none;
+    }
+  }
+</style>
