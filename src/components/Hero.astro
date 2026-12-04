@@ -1,0 +1,1472 @@
+---
+// Grilla de 4 columnas x 3 filas (12 piezas) para el efecto puzle al cargar (sin imagen de fondo)
+const cols = 4;
+const rows = 3;
+
+const tiles = Array.from({ length: cols * rows }, (_, index) => {
+  const offsetMap = [
+    { dx: "-28px", dy: "-22px", rot: "-2.5deg", delay: "0.05s" },
+    { dx: "0px", dy: "-30px", rot: "1.8deg", delay: "0.12s" },
+    { dx: "24px", dy: "-24px", rot: "-1.5deg", delay: "0.18s" },
+    { dx: "34px", dy: "-16px", rot: "2.2deg", delay: "0.24s" },
+
+    { dx: "-32px", dy: "0px", rot: "2deg", delay: "0.10s" },
+    { dx: "-14px", dy: "16px", rot: "-2deg", delay: "0.16s" },
+    { dx: "18px", dy: "-12px", rot: "1.5deg", delay: "0.22s" },
+    { dx: "36px", dy: "14px", rot: "-2.4deg", delay: "0.28s" },
+
+    { dx: "-24px", dy: "26px", rot: "-1.8deg", delay: "0.14s" },
+    { dx: "12px", dy: "28px", rot: "2.2deg", delay: "0.20s" },
+    { dx: "-16px", dy: "24px", rot: "-1.4deg", delay: "0.26s" },
+    { dx: "28px", dy: "26px", rot: "2deg", delay: "0.32s" },
+  ];
+
+  const move = offsetMap[index % offsetMap.length];
+
+  return {
+    id: index,
+    style: [
+      `--dx: ${move.dx}`,
+      `--dy: ${move.dy}`,
+      `--rot: ${move.rot}`,
+      `--delay: ${move.delay}`,
+    ].join("; "),
+  };
+});
+---
+
+<section
+  id="hero"
+  data-hero-section
+  class="relative min-h-[150vh] bg-[#05070E] text-white overflow-x-clip pt-32 sm:pt-36 lg:pt-40 pb-24"
+>
+  <!-- Capa de grilla de puzle que se ensambla al cargar (sin imagen) -->
+  <div class="hero-puzzle-grid" aria-hidden="true">
+    {tiles.map((tile) => (
+      <div class="hero-puzzle-tile" style={tile.style}></div>
+    ))}
+  </div>
+
+  <!-- Background de esferas 3D con movimiento libre, colisión y luz de conexión -->
+  <div
+    class="pointer-events-none absolute inset-0 z-[1] overflow-hidden"
+    aria-hidden="true"
+  >
+    <canvas
+      id="heroNeuralCanvas"
+      data-hero-neural-canvas
+      width="1440"
+      height="900"
+      class="block w-full h-full"
+    ></canvas>
+  </div>
+
+  <!-- Velo sutil tras el texto izquierdo para mantener lectura limpia sin tapar las esferas -->
+  <div
+    class="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-[#05070E]/45 via-transparent to-transparent"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Contenido principal que se difumina progresivamente al bajar -->
+  <div
+    data-hero-blur-target
+    class="sticky top-32 sm:top-36 lg:top-40 z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 min-h-[calc(100vh-11rem)] flex items-center transition-[filter] duration-150 will-change-[filter] pointer-events-none"
+  >
+    <!-- Vista Hero original (Escenas 1 y 2) -->
+    <div
+      data-hero-default-view
+      class="w-full max-w-2xl hero-copy-enter pointer-events-auto transition-opacity duration-200"
+    >
+      <div class="hero-stage-stack relative min-h-[380px] sm:min-h-[420px] flex items-center">
+        <!-- Escena 1 (visible arriba) -->
+        <div data-hero-scene="1" class="hero-scene is-active w-full">
+          <p class="text-base sm:text-xl text-white/90 font-medium mb-4">
+            ¿Demasiadas decisiones de
+            <span class="inline-block bg-[#E60000] text-white font-semibold px-3 py-0.5 -rotate-1 ml-1">
+              marketing e IA a la vez?
+            </span>
+          </p>
+
+          <h1 class="font-bold tracking-tight leading-[0.94] text-5xl sm:text-6xl lg:text-7xl xl:text-[5rem] uppercase text-white mb-6 drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)]">
+            AHORA ES<br />
+            UN PLAN.
+          </h1>
+
+          <p class="text-base sm:text-lg text-white/80 leading-relaxed max-w-md mb-8 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+            Ordenamos tu marketing, automatizamos tus procesos con IA y conectamos cada pieza para que tu empresa avance con claridad y rumbo.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 sm:gap-5">
+            <a
+              href="#diagnostico"
+              class="btn-chamfer cta-orbit-btn inline-flex items-center justify-center text-xs sm:text-sm font-semibold"
+            >
+              <span class="btn-chamfer cta-orbit-inner px-7 py-3.5">
+                Armemos tu plan
+              </span>
+            </a>
+
+            <a
+              href="#proceso"
+              class="text-xs sm:text-sm font-mono uppercase tracking-wider text-white/80 hover:text-white transition-colors px-2 py-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]"
+            >
+              Ver cómo trabajamos →
+            </a>
+          </div>
+        </div>
+
+        <!-- Escena 2 (aparece al hacer scroll) -->
+        <div data-hero-scene="2" class="hero-scene w-full">
+          <p class="text-base sm:text-xl text-white/90 font-medium mb-4">
+            ¿Lidias con
+            <span class="inline-block bg-[#E60000] text-white font-semibold px-3 py-0.5 -rotate-1 ml-1">
+              demasiadas decisiones a la vez?
+            </span>
+          </p>
+
+          <h2 class="font-bold tracking-tight leading-[0.95] text-5xl sm:text-6xl lg:text-[4.25rem] xl:text-[4.65rem] uppercase text-white mb-6 drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)]">
+            PRIORIZA LO QUE<br />
+            SÍ MUEVE.
+          </h2>
+
+          <p class="text-base sm:text-lg text-white/80 leading-relaxed max-w-md mb-8 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+            Dejamos de probar herramientas al azar: definimos qué automatizar primero, qué campaña medir y qué paso ejecutar esta semana.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 sm:gap-5">
+            <a
+              href="#diagnostico"
+              class="btn-chamfer cta-orbit-btn inline-flex items-center justify-center text-xs sm:text-sm font-semibold"
+            >
+              <span class="btn-chamfer cta-orbit-inner px-7 py-3.5">
+                Agendar diagnóstico
+              </span>
+            </a>
+
+            <a
+              href="#servicios"
+              class="text-xs sm:text-sm font-mono uppercase tracking-wider text-white/80 hover:text-white transition-colors px-2 py-2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]"
+            >
+              Explorar soluciones →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Copy dinámico de la esfera seleccionada en el mismo bloque del Hero -->
+    <div
+      data-hero-node-panel
+      style="display: none;"
+      class="w-full pointer-events-auto"
+    >
+      <div
+        data-hero-node-card
+        class="w-full max-w-2xl transition-all duration-300"
+      >
+        <p class="text-base sm:text-xl text-white/90 font-medium mb-4">
+          <span data-node-lead>Especialidad activa en</span>
+          <span
+            data-node-badge
+            class="inline-block bg-[#E60000] text-white font-semibold px-3 py-0.5 -rotate-1 ml-1"
+          >
+            ANALYTICS
+          </span>
+        </p>
+
+        <h2
+          data-node-title
+          class="font-bold tracking-tight leading-[0.94] text-5xl sm:text-6xl lg:text-7xl xl:text-[4.6rem] uppercase text-white mb-6 drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)]"
+        >
+          DATOS QUE<br />
+          ACLARAN.
+        </h2>
+
+        <p
+          data-node-copy
+          class="text-base sm:text-lg text-white/85 leading-relaxed max-w-xl mb-6 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]"
+        >
+          Ordenamos la medición de tu web, tienda y campañas para saber qué canales traen clientes reales y dónde se pierden ventas.
+        </p>
+
+        <ul
+          data-node-bullets
+          class="space-y-1.5 text-sm sm:text-base text-white/80 mb-8 max-w-xl drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]"
+        ></ul>
+
+        <div class="flex flex-wrap items-center gap-4 sm:gap-5">
+          <a
+            href="#diagnostico"
+            class="btn-chamfer cta-orbit-btn inline-flex items-center justify-center text-xs sm:text-sm font-semibold"
+          >
+            <span class="btn-chamfer cta-orbit-inner px-7 py-3.5">
+              Quiero esto en mi plan
+            </span>
+          </a>
+
+          <button
+            type="button"
+            data-node-toggle-fullscreen
+            class="text-xs sm:text-sm font-mono uppercase tracking-wider text-white/80 hover:text-white transition-colors px-2 py-2 cursor-pointer drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]"
+          >
+            [ Pantalla completa ]
+          </button>
+
+          <button
+            type="button"
+            data-node-close
+            class="text-xs sm:text-sm font-mono uppercase tracking-wider text-white/80 hover:text-white transition-colors px-2 py-2 cursor-pointer drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]"
+          >
+            ← Volver al plan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const NODE_CONTENT = {
+      "analytics": {
+        lead: "Medición y lectura en",
+        badge: "ANALYTICS",
+        title: "DATOS QUE\nACLARAN.",
+        copy: "Configuramos y ordenamos la analítica de tu sitio, tienda y campañas para que sepas qué canales generan ventas reales, qué páginas frenan la conversión y qué ajustar primero.",
+        bullets: [
+          "• Eventos clave y embudo de conversión medido de inicio a fin",
+          "• Trazabilidad real entre campañas, visitas y cierre comercial",
+          "• Lectura clara sin dashboards llenos de métricas vanidosas",
+        ],
+      },
+      "tiendas-online": {
+        lead: "Estrategia y ejecución en",
+        badge: "TIENDAS ONLINE",
+        title: "TIENDAS QUE\nCONVIERTEN.",
+        copy: "Diseñamos, ordenamos y optimizamos tiendas online rápidas y enfocadas en vender: catálogo claro, fichas que resuelven dudas, checkout sin fricción, pasarelas, envíos y seguimiento de ventas.",
+        bullets: [
+          "• Experiencia de compra ágil en celular y escritorio",
+          "• Pasarelas de pago, logística y recuperación de carrito conectadas",
+          "• Estructura pensada para aumentar conversión y ticket promedio",
+        ],
+      },
+      "sitios-web": {
+        lead: "Arquitectura y conversión en",
+        badge: "SITIOS WEB",
+        title: "SITIOS CON\nPROPÓSITO.",
+        copy: "Creamos sitios web rápidos y claros que explican tu propuesta de valor al instante y convierten visitas en prospectos o cotizaciones concretas.",
+        bullets: [
+          "• Velocidad de carga, jerarquía clara y foco en acción",
+          "• Formularios y captura directa hacia tu flujo comercial",
+          "• Base técnica lista para SEO, pauta y medición",
+        ],
+      },
+      "redes-sociales": {
+        lead: "Contenido y demanda en",
+        badge: "REDES SOCIALES",
+        title: "PRESENCIA\nCON RUMBO.",
+        copy: "Ordenamos tus redes sociales con una línea clara para construir confianza, mostrar lo que haces y conectar cada publicación con conversación o venta.",
+        bullets: [
+          "• Enfoque constante alineado a tu oferta y etapa del cliente",
+          "• Piezas pensadas para retener, educar y activar respuestas",
+          "• Conexión directa hacia tu web, tienda o WhatsApp",
+        ],
+      },
+      "transformacion-digital": {
+        lead: "Orden operativo y digital en",
+        badge: "TRANSFORMACIÓN DIGITAL",
+        title: "PROCESOS\nCONECTADOS.",
+        copy: "Diagnosticamos dónde se pierde tiempo o información en tu negocio y conectamos tus herramientas, datos e IA en un plan práctico y ejecutable.",
+        bullets: [
+          "• Detección de cuellos de botella y tareas repetitivas",
+          "• Integración de canales, datos y automatizaciones clave",
+          "• Avance por etapas sin detener la operación diaria",
+        ],
+      },
+      "google-ads": {
+        lead: "Captación de demanda en",
+        badge: "GOOGLE ADS",
+        title: "BÚSQUEDAS\nQUE VENDEN.",
+        copy: "Gestionamos campañas en Google enfocadas en usuarios que ya están buscando lo que ofreces, cuidando términos, presupuesto y retorno real.",
+        bullets: [
+          "• Estructura por intención de compra y rentabilidad",
+          "• Control de términos de búsqueda y páginas de destino",
+          "• Optimización guiada por leads y ventas efectivas",
+        ],
+      },
+      "business": {
+        lead: "Criterio comercial en",
+        badge: "BUSINESS",
+        title: "ESTRATEGIA\nAPLICADA.",
+        copy: "Alineamos tu propuesta, oferta, canales y prioridades para que cada inversión en marketing e IA impulse el crecimiento real de tu empresa.",
+        bullets: [
+          "• Claridad en qué ofrecer, a quién y con qué ángulo",
+          "• Priorización según capacidad del negocio y margen",
+          "• Decisiones conectadas con metas comerciales concretas",
+        ],
+      },
+      "crm": {
+        lead: "Seguimiento comercial en",
+        badge: "CRM",
+        title: "NINGÚN LEAD\nSE PIERDE.",
+        copy: "Organizamos prospectos, etapas y seguimientos en un CRM claro para que cada consulta tenga respuesta y avance hasta el cierre.",
+        bullets: [
+          "• Etapas definidas desde el primer contacto hasta el cierre",
+          "• Registro ordenado de prospectos y próximas acciones",
+          "• Visibilidad clara del pipeline para tomar decisiones",
+        ],
+      },
+      "pasarelas": {
+        lead: "Cobro y checkout en",
+        badge: "PASARELAS DE PAGO",
+        title: "COBRO SIMPLE\nSIN FRICCIÓN.",
+        copy: "Integramos medios de pago y flujos de confirmación confiables para que comprar sea rápido para el cliente y ordenado para tu operación.",
+        bullets: [
+          "• Medios de pago integrados sin cortes ni confusiones",
+          "• Reducción de abandonos en el paso final de compra",
+          "• Estados de orden claros para despacho y gestión",
+        ],
+      },
+      "agentes-ia": {
+        lead: "Ejecución asistida con",
+        badge: "AGENTES DE IA",
+        title: "AGENTES IA\nEN ACCIÓN.",
+        copy: "Implementamos agentes de IA con reglas y contexto de tu negocio para responder consultas, filtrar oportunidades y apoyar tareas operativas.",
+        bullets: [
+          "• Atención y calificación ágil con criterios de marca",
+          "• Conexión con información y flujos de trabajo reales",
+          "• Control y supervisión en decisiones sensibles",
+        ],
+      },
+      "microsaas": {
+        lead: "Productos a medida en",
+        badge: "MICROSAAS",
+        title: "HERRAMIENTAS\nÁGILES.",
+        copy: "Construimos micro-aplicaciones web enfocadas en resolver un problema puntual de forma rápida, útil y lista para validar o escalar.",
+        bullets: [
+          "• Solución directa para un problema específico de alto valor",
+          "• Lanzamiento ágil con flujos automatizados",
+          "• Evolución guiada por uso real de usuarios",
+        ],
+      },
+      "ventas-roi": {
+        lead: "Resultado y retorno en",
+        badge: "VENTAS & ROI",
+        title: "FOCO EN\nRETORNO REAL.",
+        copy: "Conectamos estrategia, campañas, automatización y seguimiento comercial para que cada peso invertido busque ingresos medibles y sostenibles.",
+        bullets: [
+          "• Medición conectada desde el clic hasta la venta",
+          "• Reasignación de recursos hacia lo que sí rinde",
+          "• Crecimiento ordenado sin quemar presupuesto",
+        ],
+      },
+      "meta-ads": {
+        lead: "Pauta y creatividad en",
+        badge: "META ADS",
+        title: "CAMPAÑAS\nQUE ACTIVAN.",
+        copy: "Desarrollamos campañas en Facebook e Instagram combinando mensajes claros, creatividades enfocadas en acción y prueba constante.",
+        bullets: [
+          "• Ángulos creativos adaptados al público y la oferta",
+          "• Pruebas ordenadas de piezas, formatos y segmentación",
+          "• Seguimiento y remarketing para acompañar la decisión",
+        ],
+      },
+      "seo-aeo": {
+        lead: "Posicionamiento orgánico en",
+        badge: "SEO & AEO",
+        title: "VISIBILIDAD\nY RESPUESTAS IA.",
+        copy: "Estructuramos tu contenido y base técnica para captar tráfico orgánico en buscadores y ser citado o recomendado en respuestas de IA.",
+        bullets: [
+          "• Respuestas claras y estructuradas para motores de IA",
+          "• Cobertura de búsquedas e intenciones clave de tu rubro",
+          "• Autoridad sostenida sin depender solo de pauta",
+        ],
+      },
+      "email-mkt": {
+        lead: "Relación y recurrencia en",
+        badge: "EMAIL MARKETING",
+        title: "CORREOS QUE\nACOMPAÑAN.",
+        copy: "Armamos secuencias y envíos por correo para mantener el vínculo con tus contactos, recuperar oportunidades y fomentar la recompra.",
+        bullets: [
+          "• Flujos automáticos de bienvenida, interés o seguimiento",
+          "• Mensajes directos con un objetivo claro por envío",
+          "• Medición de apertura, clics y respuesta real",
+        ],
+      },
+      "prompts-ia": {
+        lead: "Estandarización en",
+        badge: "PROMPTS IA",
+        title: "PROMPTS QUE\nNO IMPROVISAN.",
+        copy: "Estructuramos instrucciones y criterios reutilizables para que la IA entregue respuestas consistentes, útiles y alineadas a tu forma de trabajar.",
+        bullets: [
+          "• Contexto, formato y límites definidos en cada plantilla",
+          "• Menos retrabajo y mayor consistencia en el equipo",
+          "• Resultados listos para editar, publicar o ejecutar",
+        ],
+      },
+      "llm-routing": {
+        lead: "Orquestación de modelos en",
+        badge: "LLM ROUTING",
+        title: "CADA MODELO\nEN SU LUGAR.",
+        copy: "Dirigimos cada tarea al modelo de IA más conveniente según velocidad, razonamiento, costo o disponibilidad, sin depender de una sola vía.",
+        bullets: [
+          "• Mejor equilibrio entre calidad, rapidez y costo",
+          "• Respaldos ante límites o caídas de algún proveedor",
+          "• Arquitectura flexible adaptable a distintos flujos",
+        ],
+      },
+      "workflows-ia": {
+        lead: "Automatización operativa en",
+        badge: "WORKFLOWS IA",
+        title: "FLUJOS QUE\nTRABAJAN SOLOS.",
+        copy: "Conectamos formularios, hojas, CRM, mensajería e IA en flujos automáticos para mover datos y acciones sin copiar y pegar a mano.",
+        bullets: [
+          "• Automatización de avisos, registros y clasificación",
+          "• Menos errores humanos y mayor velocidad de respuesta",
+          "• Flujos claros, mantenibles y escalables",
+        ],
+      },
+      "video-ia": {
+        lead: "Producción visual en",
+        badge: "VIDEO IA",
+        title: "VIDEO CON IA\nCON ESTILO.",
+        copy: "Integramos herramientas de video con IA para crear piezas visuales atractivas con mayor rapidez, cuidando coherencia y dirección.",
+        bullets: [
+          "• Pruebas rápidas de escenas, ángulos y conceptos",
+          "• Cuidado visual para mantener identidad de marca",
+          "• Listo para integrarse con edición y sonido",
+        ],
+      },
+      "reels-ads": {
+        lead: "Formato corto en",
+        badge: "REELS & ADS VIDEO",
+        title: "VIDEOS CORTOS\nQUE CAPTAN.",
+        copy: "Producimos videos verticales y anuncios dinámicos pensados para atrapar en los primeros segundos y llevar a una acción clara.",
+        bullets: [
+          "• Apertura directa para retener en los primeros segundos",
+          "• Ritmo y formato pensado para Reels, Shorts y pauta",
+          "• Variaciones prácticas para probar en campaña",
+        ],
+      },
+      "edicion-video": {
+        lead: "Montaje y acabado en",
+        badge: "EDICIÓN VIDEO",
+        title: "EDICIÓN LIMPIA\nCON RITMO.",
+        copy: "Editamos y pulimos tus videos con cortes precisos, ritmo narrativo, subtítulos y color para lograr un resultado claro y profesional.",
+        bullets: [
+          "• Ritmo, cortes y estructura que mantienen el interés",
+          "• Subtítulos, balance de color y limpieza visual",
+          "• Exportación lista según plataforma o campaña",
+        ],
+      },
+      "audio-ia": {
+        lead: "Exploración sonora en",
+        badge: "AUDIO IA",
+        title: "AUDIO CON IA\nA TU MEDIDA.",
+        copy: "Aplicamos herramientas de audio con IA para generar ideas musicales, voces y recursos sonoros que potencian tus piezas y proyectos.",
+        bullets: [
+          "• Propuestas musicales y sonoras rápidas para validar",
+          "• Apoyo en locuciones, ambientes y texturas",
+          "• Integración fluida con video, web y campañas",
+        ],
+      },
+      "stems-master": {
+        lead: "Pistas y acabado en",
+        badge: "STEMS & MASTER",
+        title: "STEMS Y MASTER\nBIEN DEFINIDOS.",
+        copy: "Trabajamos separación de pistas (stems), mezcla y masterización para obtener un audio limpio, equilibrado y listo para publicar.",
+        bullets: [
+          "• Separación y ajuste por capas o pistas",
+          "• Equilibrio de frecuencias, dinámica y presencia",
+          "• Acabado sólido para difusión y reproducción",
+        ],
+      },
+      "jingles-voz": {
+        lead: "Identidad auditiva en",
+        badge: "JINGLES & VOZ IA",
+        title: "JINGLES Y VOZ\nQUE QUEDAN.",
+        copy: "Creamos jingles y locuciones con apoyo de IA para darle voz y recordación a tu marca, anuncios, videos o productos.",
+        bullets: [
+          "• Jingles y firmas sonoras fáciles de recordar",
+          "• Locuciones claras adaptadas al tono de tu marca",
+          "• Sincronía con piezas de video y comunicación",
+        ],
+      },
+    };
+
+    const initHeroNeuralNet = () => {
+      const canvas = document.getElementById("heroNeuralCanvas");
+      const heroEl = document.querySelector("[data-hero-section]");
+      const defaultView = document.querySelector("[data-hero-default-view]");
+      const nodePanel = document.querySelector("[data-hero-node-panel]");
+      const nodeCard = document.querySelector("[data-hero-node-card]");
+      const nodeLead = document.querySelector("[data-node-lead]");
+      const nodeBadge = document.querySelector("[data-node-badge]");
+      const nodeTitle = document.querySelector("[data-node-title]");
+      const nodeCopy = document.querySelector("[data-node-copy]");
+      const nodeBullets = document.querySelector("[data-node-bullets]");
+      const toggleFullBtn = document.querySelector("[data-node-toggle-fullscreen]");
+      const closeBtn = document.querySelector("[data-node-close]");
+
+      if (!(canvas instanceof HTMLCanvasElement) || canvas.dataset.nnInitialized) return;
+      canvas.dataset.nnInitialized = "true";
+
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const nodeSpecs = [
+        { id: "sitios-web", label: "SITIOS WEB", rx: 0.06, ry: 0.16, r: 24 },
+        { id: "redes-sociales", label: "REDES SOCIALES", rx: 0.10, ry: 0.80, r: 24 },
+        { id: "transformacion-digital", label: "TRANSFORMACIÓN DIGITAL", rx: 0.18, ry: 0.46, r: 25 },
+        { id: "tiendas-online", label: "TIENDAS ONLINE", rx: 0.26, ry: 0.20, r: 24 },
+        { id: "google-ads", label: "GOOGLE ADS", rx: 0.34, ry: 0.76, r: 24 },
+        { id: "business", label: "BUSINESS", rx: 0.42, ry: 0.38, r: 24 },
+        { id: "analytics", label: "ANALYTICS", rx: 0.50, ry: 0.16, r: 24 },
+        { id: "crm", label: "CRM", rx: 0.52, ry: 0.80, r: 24 },
+        { id: "pasarelas", label: "PASARELAS DE PAGO", rx: 0.61, ry: 0.26, r: 24 },
+        { id: "agentes-ia", label: "AGENTES DE IA", rx: 0.65, ry: 0.56, r: 25 },
+        { id: "microsaas", label: "MICROSAAS", rx: 0.75, ry: 0.18, r: 24 },
+        { id: "ventas-roi", label: "VENTAS & ROI", rx: 0.92, ry: 0.80, r: 25 },
+
+        { id: "meta-ads", label: "META ADS", rx: 0.14, ry: 0.28, r: 23 },
+        { id: "seo-aeo", label: "SEO & AEO", rx: 0.22, ry: 0.68, r: 23 },
+        { id: "email-mkt", label: "EMAIL MARKETING", rx: 0.30, ry: 0.48, r: 23 },
+        { id: "prompts-ia", label: "PROMPTS IA", rx: 0.38, ry: 0.18, r: 23 },
+        { id: "llm-routing", label: "LLM ROUTING", rx: 0.46, ry: 0.62, r: 24 },
+        { id: "workflows-ia", label: "WORKFLOWS IA", rx: 0.56, ry: 0.46, r: 24 },
+        { id: "video-ia", label: "VIDEO IA", rx: 0.71, ry: 0.42, r: 24 },
+        { id: "reels-ads", label: "REELS & ADS VIDEO", rx: 0.73, ry: 0.74, r: 23 },
+        { id: "edicion-video", label: "EDICIÓN VIDEO", rx: 0.82, ry: 0.56, r: 23 },
+        { id: "audio-ia", label: "AUDIO IA", rx: 0.84, ry: 0.18, r: 24 },
+        { id: "stems-master", label: "STEMS & MASTER", rx: 0.83, ry: 0.82, r: 23 },
+        { id: "jingles-voz", label: "JINGLES & VOZ IA", rx: 0.92, ry: 0.44, r: 23 },
+      ];
+
+      const relationPairs = [
+        ["sitios-web", "meta-ads"],
+        ["sitios-web", "seo-aeo"],
+        ["sitios-web", "tiendas-online"],
+        ["redes-sociales", "meta-ads"],
+        ["redes-sociales", "reels-ads"],
+        ["redes-sociales", "email-mkt"],
+        ["meta-ads", "google-ads"],
+        ["meta-ads", "reels-ads"],
+        ["seo-aeo", "analytics"],
+        ["seo-aeo", "prompts-ia"],
+        ["email-mkt", "crm"],
+        ["email-mkt", "workflows-ia"],
+        ["google-ads", "analytics"],
+        ["google-ads", "ventas-roi"],
+        ["transformacion-digital", "workflows-ia"],
+        ["transformacion-digital", "agentes-ia"],
+        ["transformacion-digital", "microsaas"],
+        ["prompts-ia", "llm-routing"],
+        ["prompts-ia", "video-ia"],
+        ["prompts-ia", "audio-ia"],
+        ["llm-routing", "agentes-ia"],
+        ["llm-routing", "workflows-ia"],
+        ["workflows-ia", "agentes-ia"],
+        ["workflows-ia", "crm"],
+        ["agentes-ia", "microsaas"],
+        ["agentes-ia", "ventas-roi"],
+        ["microsaas", "pasarelas"],
+        ["microsaas", "ventas-roi"],
+        ["video-ia", "reels-ads"],
+        ["video-ia", "edicion-video"],
+        ["video-ia", "audio-ia"],
+        ["reels-ads", "meta-ads"],
+        ["reels-ads", "ventas-roi"],
+        ["edicion-video", "stems-master"],
+        ["edicion-video", "ventas-roi"],
+        ["audio-ia", "stems-master"],
+        ["audio-ia", "jingles-voz"],
+        ["stems-master", "jingles-voz"],
+        ["jingles-voz", "reels-ads"],
+        ["jingles-voz", "ventas-roi"],
+        ["tiendas-online", "pasarelas"],
+        ["tiendas-online", "analytics"],
+        ["business", "crm"],
+        ["business", "analytics"],
+        ["analytics", "ventas-roi"],
+        ["crm", "ventas-roi"],
+        ["pasarelas", "ventas-roi"],
+      ];
+
+      let width = canvas.clientWidth || window.innerWidth || 1440;
+      let height = canvas.clientHeight || window.innerHeight || 900;
+      let viewH = window.innerHeight || 820;
+      let virtualWidth = width * 2;
+      let pointerX = -9999;
+      let pointerY = -9999;
+      let selectedNodeId = null;
+      let isFullscreenPanel = false;
+
+      const nodes = [];
+      const edges = [];
+
+      const applyFullscreenStyle = () => {
+        if (!nodeCard) return;
+        if (isFullscreenPanel) {
+          nodeCard.classList.remove("max-w-2xl");
+          nodeCard.classList.add("max-w-5xl");
+          if (nodeCopy) nodeCopy.classList.remove("max-w-xl");
+          if (nodeCopy) nodeCopy.classList.add("max-w-3xl");
+          if (nodeBullets) nodeBullets.classList.remove("max-w-xl");
+          if (nodeBullets) nodeBullets.classList.add("max-w-3xl");
+          if (toggleFullBtn) toggleFullBtn.textContent = "[ Tamaño normal ]";
+        } else {
+          nodeCard.classList.remove("max-w-5xl");
+          nodeCard.classList.add("max-w-2xl");
+          if (nodeCopy) nodeCopy.classList.remove("max-w-3xl");
+          if (nodeCopy) nodeCopy.classList.add("max-w-xl");
+          if (nodeBullets) nodeBullets.classList.remove("max-w-3xl");
+          if (nodeBullets) nodeBullets.classList.add("max-w-xl");
+          if (toggleFullBtn) toggleFullBtn.textContent = "[ Pantalla completa ]";
+        }
+      };
+
+      const renderFormattedTitle = (rawTitle) => {
+        if (!nodeTitle) return;
+        nodeTitle.textContent = "";
+        const lines = rawTitle.split("\n");
+        lines.forEach((line, i) => {
+          nodeTitle.appendChild(document.createTextNode(line));
+          if (i < lines.length - 1) {
+            nodeTitle.appendChild(document.createElement("br"));
+          }
+        });
+      };
+
+      const openNodePanel = (nodeId) => {
+        const info = NODE_CONTENT[nodeId];
+        if (!info || !defaultView || !nodePanel) return;
+
+        selectedNodeId = nodeId;
+        if (nodeLead) nodeLead.textContent = `${info.lead} `;
+        if (nodeBadge) nodeBadge.textContent = info.badge;
+        renderFormattedTitle(info.title);
+        if (nodeCopy) nodeCopy.textContent = info.copy;
+
+        if (nodeBullets) {
+          nodeBullets.innerHTML = info.bullets
+            .map((b) => `<li>${b}</li>`)
+            .join("");
+        }
+
+        defaultView.style.display = "none";
+        nodePanel.style.display = "block";
+        applyFullscreenStyle();
+      };
+
+      const closeNodePanel = () => {
+        selectedNodeId = null;
+        isFullscreenPanel = false;
+        applyFullscreenStyle();
+        if (nodePanel) nodePanel.style.display = "none";
+        if (defaultView) defaultView.style.display = "";
+      };
+
+      if (closeBtn) {
+        closeBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          closeNodePanel();
+        });
+      }
+
+      if (toggleFullBtn) {
+        toggleFullBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          isFullscreenPanel = !isFullscreenPanel;
+          applyFullscreenStyle();
+        });
+      }
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && selectedNodeId) {
+          closeNodePanel();
+        }
+      });
+
+      const getCollisionRadius = (node) => node.r * 1.28 + 3;
+
+      const resolveSphereCollisions = (minX, maxX, minY, maxY) => {
+        for (let pass = 0; pass < 2; pass++) {
+          for (let i = 0; i < nodes.length; i++) {
+            const a = nodes[i];
+            const ra = getCollisionRadius(a);
+
+            for (let j = i + 1; j < nodes.length; j++) {
+              const b = nodes[j];
+              const rb = getCollisionRadius(b);
+              const minDist = ra + rb;
+
+              let dx = b.x - a.x;
+              let dy = b.y - a.y;
+              let dist = Math.hypot(dx, dy);
+
+              if (dist < minDist) {
+                if (dist < 0.0001) {
+                  dx = Math.cos(i + j) || 1;
+                  dy = Math.sin(i + j) || 0;
+                  dist = 1;
+                }
+
+                const nx = dx / dist;
+                const ny = dy / dist;
+                const overlap = minDist - dist;
+
+                a.x -= nx * overlap * 0.52;
+                a.y -= ny * overlap * 0.52;
+                b.x += nx * overlap * 0.52;
+                b.y += ny * overlap * 0.52;
+
+                const rvx = b.vx - a.vx;
+                const rvy = b.vy - a.vy;
+                const velAlongNormal = rvx * nx + rvy * ny;
+
+                if (velAlongNormal < 0) {
+                  const restitution = 0.96;
+                  const impulse = -(1 + restitution) * velAlongNormal * 0.5;
+                  const ix = impulse * nx;
+                  const iy = impulse * ny;
+
+                  a.vx -= ix;
+                  a.vy -= iy;
+                  b.vx += ix;
+                  b.vy += iy;
+                }
+              }
+            }
+
+            if (a.x < minX) {
+              a.x = minX;
+              a.vx = Math.abs(a.vx);
+            } else if (a.x > maxX) {
+              a.x = maxX;
+              a.vx = -Math.abs(a.vx);
+            }
+
+            if (a.y < minY) {
+              a.y = minY;
+              a.vy = Math.abs(a.vy);
+            } else if (a.y > maxY) {
+              a.y = maxY;
+              a.vy = -Math.abs(a.vy);
+            }
+          }
+        }
+      };
+
+      const buildNetwork = () => {
+        const rect = (heroEl || canvas).getBoundingClientRect();
+        width = Math.max(320, rect.width || window.innerWidth || 1440);
+        virtualWidth = width * 2;
+        viewH = Math.max(480, window.innerHeight || 820);
+        height = Math.max(viewH, rect.height || viewH);
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        nodes.length = 0;
+        edges.length = 0;
+
+        const isMobile = width < 768;
+        const padX = Math.max(42, width * 0.04);
+        const bandTop = Math.max(105, viewH * 0.12);
+        const bandHeight = Math.max(300, viewH * 0.76);
+        const usableW = Math.max(240, width - padX * 2);
+
+        const nodeMap = new Map();
+
+        nodeSpecs.forEach((spec, idx) => {
+          const normX = isMobile ? 0.06 + ((idx % 4) * 0.29) : spec.rx;
+          const x = padX + Math.min(0.96, Math.max(0.02, normX)) * usableW;
+          const y = bandTop + spec.ry * bandHeight;
+          const scaleR = isMobile ? spec.r * 0.72 : spec.r;
+
+          const angle = idx * 2.15 + 0.4;
+          const speed = 0.28 + (idx % 5) * 0.09;
+
+          const node = {
+            ...spec,
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed * 0.85,
+            driftSeed: idx * 1.73,
+            r: scaleR,
+            hasSatellite: idx % 3 === 0,
+            phase: idx * 1.15,
+            ringAngle: idx * 0.9,
+            highlight: 0,
+          };
+
+          nodes.push(node);
+          nodeMap.set(spec.id, node);
+        });
+
+        relationPairs.forEach(([aId, bId], idx) => {
+          const a = nodeMap.get(aId);
+          const b = nodeMap.get(bId);
+          if (!a || !b) return;
+          edges.push({
+            id: idx,
+            from: a,
+            to: b,
+            bend: ((idx % 3) - 1) * 18,
+            activity: 0,
+          });
+        });
+      };
+
+      buildNetwork();
+      window.addEventListener("resize", buildNetwork, { passive: true });
+
+      const findNodeAt = (clientX, clientY) => {
+        if (!heroEl) return null;
+        const rect = heroEl.getBoundingClientRect();
+        if (
+          clientX < rect.left ||
+          clientX > rect.right ||
+          clientY < rect.top ||
+          clientY > rect.bottom
+        ) {
+          return null;
+        }
+        const lx = clientX - rect.left;
+        const ly = clientY - rect.top;
+
+        let hit = null;
+        let closestDist = Infinity;
+        for (const n of nodes) {
+          const d = Math.hypot(lx - n.x, ly - n.y);
+          if (d <= n.r * 1.75 && d < closestDist) {
+            closestDist = d;
+            hit = n;
+          }
+        }
+        return hit;
+      };
+
+      window.addEventListener(
+        "pointermove",
+        (e) => {
+          if (!heroEl) return;
+          const rect = heroEl.getBoundingClientRect();
+          if (
+            e.clientX >= rect.left &&
+            e.clientX <= rect.right &&
+            e.clientY >= rect.top &&
+            e.clientY <= rect.bottom
+          ) {
+            pointerX = e.clientX - rect.left;
+            pointerY = e.clientY - rect.top;
+            const overNode = findNodeAt(e.clientX, e.clientY);
+            document.body.style.cursor = overNode ? "pointer" : "";
+          } else {
+            pointerX = -9999;
+            pointerY = -9999;
+            document.body.style.cursor = "";
+          }
+        },
+        { passive: true }
+      );
+
+      window.addEventListener("click", (e) => {
+        if (!heroEl) return;
+        const clickedNode = findNodeAt(e.clientX, e.clientY);
+        if (clickedNode) {
+          e.preventDefault();
+          openNodePanel(clickedNode.id);
+        }
+      });
+
+      const getCurve = (edge) => {
+        const x1 = edge.from.x;
+        const y1 = edge.from.y;
+        const x2 = edge.to.x;
+        const y2 = edge.to.y;
+        const spanScale = virtualWidth / Math.max(1, width);
+        const dx = (x2 - x1) * (0.5 + (spanScale - 1) * 0.25);
+        const dy = y2 - y1;
+        return {
+          cx1: x1 + dx * 0.45,
+          cy1: y1 + dy * 0.12 + edge.bend,
+          cx2: x2 - dx * 0.45,
+          cy2: y2 - dy * 0.12 - edge.bend * 0.65,
+        };
+      };
+
+      const cubicAt = (t, p0, p1, p2, p3) => {
+        const inv = 1 - t;
+        return (
+          inv * inv * inv * p0 +
+          3 * inv * inv * t * p1 +
+          3 * inv * t * t * p2 +
+          t * t * t * p3
+        );
+      };
+
+      const drawConnectionAmbientLight = (activeNode, edgesList, clock) => {
+        if (!activeNode) return;
+
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+
+        const focusGlow = ctx.createRadialGradient(
+          activeNode.x,
+          activeNode.y,
+          activeNode.r * 0.3,
+          activeNode.x,
+          activeNode.y,
+          activeNode.r * 6.5
+        );
+        focusGlow.addColorStop(0, "rgba(230, 0, 0, 0.24)");
+        focusGlow.addColorStop(0.45, "rgba(180, 0, 0, 0.09)");
+        focusGlow.addColorStop(1, "rgba(230, 0, 0, 0)");
+        ctx.fillStyle = focusGlow;
+        ctx.beginPath();
+        ctx.arc(activeNode.x, activeNode.y, activeNode.r * 6.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        for (const e of edgesList) {
+          if (e.activity <= 0.08) continue;
+          const { cx1, cy1, cx2, cy2 } = getCurve(e);
+          const otherNode = e.from.id === activeNode.id ? e.to : e.from;
+          const pulseWave = 0.82 + Math.sin(clock * 3.2 + e.id) * 0.18;
+          const strength = e.activity * pulseWave;
+
+          ctx.strokeStyle = `rgba(230, 0, 0, ${(0.11 * strength).toFixed(3)})`;
+          ctx.lineWidth = 28 * strength;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(e.from.x, e.from.y);
+          ctx.bezierCurveTo(cx1, cy1, cx2, cy2, e.to.x, e.to.y);
+          ctx.stroke();
+
+          ctx.strokeStyle = `rgba(255, 55, 55, ${(0.22 * strength).toFixed(3)})`;
+          ctx.lineWidth = 9 * strength;
+          ctx.beginPath();
+          ctx.moveTo(e.from.x, e.from.y);
+          ctx.bezierCurveTo(cx1, cy1, cx2, cy2, e.to.x, e.to.y);
+          ctx.stroke();
+
+          const targetGlow = ctx.createRadialGradient(
+            otherNode.x,
+            otherNode.y,
+            otherNode.r * 0.2,
+            otherNode.x,
+            otherNode.y,
+            otherNode.r * 4.5
+          );
+          targetGlow.addColorStop(0, `rgba(230, 0, 0, ${(0.18 * strength).toFixed(3)})`);
+          targetGlow.addColorStop(1, "rgba(230, 0, 0, 0)");
+          ctx.fillStyle = targetGlow;
+          ctx.beginPath();
+          ctx.arc(otherNode.x, otherNode.y, otherNode.r * 4.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.restore();
+      };
+
+      const drawOrbitalMetallicSphere = (node, h, clock) => {
+        const radius = node.r + h * 4;
+        const { x, y } = node;
+        const ringR = radius * 1.24;
+
+        ctx.save();
+
+        const ringAlpha = 0.35 + h * 0.62;
+        ctx.strokeStyle = `rgba(230, 0, 0, ${(ringAlpha * 0.75).toFixed(3)})`;
+        ctx.lineWidth = 1.3 + h * 1.1;
+        ctx.beginPath();
+        ctx.arc(x, y, ringR, 0, Math.PI * 2);
+        ctx.stroke();
+
+        const arcStart = node.ringAngle + clock * (0.45 + h * 1.1);
+        const arcSpan = Math.PI * (0.65 + h * 0.45);
+        ctx.save();
+        ctx.shadowColor = "#ff2e2e";
+        ctx.shadowBlur = 9 + h * 11;
+        ctx.strokeStyle = `rgba(255, 110, 110, ${(0.55 + h * 0.45).toFixed(3)})`;
+        ctx.lineWidth = 2 + h * 1.2;
+        ctx.beginPath();
+        ctx.arc(x, y, ringR, arcStart, arcStart + arcSpan);
+        ctx.stroke();
+
+        const dotX = x + Math.cos(arcStart + arcSpan * 0.72) * ringR;
+        const dotY = y + Math.sin(arcStart + arcSpan * 0.72) * ringR;
+        ctx.fillStyle = "#ffd6d6";
+        ctx.beginPath();
+        ctx.arc(dotX, dotY, 2.2 + h * 1.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        const lx = x - radius * 0.36;
+        const ly = y - radius * 0.36;
+        const bodyGrad = ctx.createRadialGradient(lx, ly, radius * 0.08, x, y, radius);
+        bodyGrad.addColorStop(0, h > 0.2 ? "#ffd6d6" : "#d98a8a");
+        bodyGrad.addColorStop(0.22, "#7a1418");
+        bodyGrad.addColorStop(0.58, "#230b10");
+        bodyGrad.addColorStop(0.88, "#0b060a");
+        bodyGrad.addColorStop(1, "#05070E");
+
+        ctx.fillStyle = bodyGrad;
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(x, y, radius * 0.94, 0, Math.PI * 2);
+        ctx.clip();
+
+        const rimHighlight = ctx.createLinearGradient(
+          x - radius,
+          y - radius,
+          x + radius * 0.6,
+          y + radius * 0.6
+        );
+        rimHighlight.addColorStop(0, `rgba(255, 225, 225, ${(0.28 + h * 0.25).toFixed(3)})`);
+        rimHighlight.addColorStop(0.45, "rgba(230, 0, 0, 0.05)");
+        rimHighlight.addColorStop(1, "rgba(0, 0, 0, 0.55)");
+        ctx.fillStyle = rimHighlight;
+        ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+
+        ctx.fillStyle = `rgba(255, 240, 240, ${(0.42 + h * 0.35).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.ellipse(
+          x - radius * 0.34,
+          y - radius * 0.32,
+          radius * 0.22,
+          radius * 0.11,
+          -Math.PI / 4.2,
+          0,
+          Math.PI * 2
+        );
+        ctx.fill();
+        ctx.restore();
+
+        if (node.hasSatellite) {
+          const satR = radius * 0.23;
+          const satAngle = node.phase + clock * 0.35;
+          const satX = x - radius * 0.85 + Math.cos(satAngle) * 3.5;
+          const satY = y + radius * 0.88 + Math.sin(satAngle) * 3.5;
+
+          const satGrad = ctx.createRadialGradient(
+            satX - satR * 0.35,
+            satY - satR * 0.35,
+            satR * 0.1,
+            satX,
+            satY,
+            satR
+          );
+          satGrad.addColorStop(0, "#ff9999");
+          satGrad.addColorStop(0.5, "#9e1116");
+          satGrad.addColorStop(1, "#120508");
+
+          ctx.fillStyle = satGrad;
+          ctx.beginPath();
+          ctx.arc(satX, satY, satR, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        const words = node.label.split(" ");
+        const fontSize = Math.max(7, Math.min(8.8, Math.round(radius * 0.28)));
+        ctx.font = `800 ${fontSize}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        ctx.fillStyle = "rgba(5, 7, 14, 0.92)";
+        if (words.length > 1) {
+          const line1 = words.slice(0, Math.ceil(words.length / 2)).join(" ");
+          const line2 = words.slice(Math.ceil(words.length / 2)).join(" ");
+          ctx.fillText(line1, x + 1, y - fontSize * 0.45 + 1);
+          ctx.fillText(line2, x + 1, y + fontSize * 0.58 + 1);
+
+          ctx.fillStyle = h > 0.15 ? "#ffffff" : "rgba(255, 255, 255, 0.92)";
+          ctx.fillText(line1, x, y - fontSize * 0.45);
+          ctx.fillText(line2, x, y + fontSize * 0.58);
+        } else {
+          ctx.fillText(node.label, x + 1, y + 1);
+          ctx.fillStyle = h > 0.15 ? "#ffffff" : "rgba(255, 255, 255, 0.92)";
+          ctx.fillText(node.label, x, y);
+        }
+
+        ctx.restore();
+      };
+
+      let clock = 0;
+
+      const render = () => {
+        if (!prefersReduced) {
+          clock += 0.016;
+        }
+
+        ctx.clearRect(0, 0, width, height);
+
+        let hoveredNode = null;
+        let closestDist = Infinity;
+        for (const n of nodes) {
+          const d = Math.hypot(pointerX - n.x, pointerY - n.y);
+          if (d <= n.r * 1.65 && d < closestDist) {
+            closestDist = d;
+            hoveredNode = n;
+          }
+        }
+
+        const focusNode =
+          hoveredNode ||
+          (selectedNodeId ? nodes.find((n) => n.id === selectedNodeId) || null : null);
+
+        const relatedIds = new Set();
+        if (focusNode) {
+          relatedIds.add(focusNode.id);
+          for (const e of edges) {
+            if (e.from.id === focusNode.id) relatedIds.add(e.to.id);
+            if (e.to.id === focusNode.id) relatedIds.add(e.from.id);
+          }
+        }
+
+        const minX = 48;
+        const maxX = Math.max(minX + 120, width - 48);
+        const minY = Math.max(96, viewH * 0.1);
+        const maxY = Math.max(minY + 140, viewH * 0.88);
+
+        for (const n of nodes) {
+          const isRelated = relatedIds.has(n.id);
+          const isHovered = hoveredNode !== null && hoveredNode.id === n.id;
+          const targetH = isRelated ? 1 : 0;
+          n.highlight += (targetH - n.highlight) * 0.16;
+
+          if (!prefersReduced) {
+            const turn = Math.sin(clock * 0.55 + n.driftSeed) * 0.008;
+            const cosT = Math.cos(turn);
+            const sinT = Math.sin(turn);
+            const nvx = n.vx * cosT - n.vy * sinT;
+            const nvy = n.vx * sinT + n.vy * cosT;
+
+            const damp = isHovered ? 0.35 : 1;
+            n.vx = nvx;
+            n.vy = nvy;
+            n.x += n.vx * damp;
+            n.y += n.vy * damp;
+
+            if (n.x < minX) {
+              n.x = minX;
+              n.vx = Math.abs(n.vx);
+            } else if (n.x > maxX) {
+              n.x = maxX;
+              n.vx = -Math.abs(n.vx);
+            }
+
+            if (n.y < minY) {
+              n.y = minY;
+              n.vy = Math.abs(n.vy);
+            } else if (n.y > maxY) {
+              n.y = maxY;
+              n.vy = -Math.abs(n.vy);
+            }
+          }
+        }
+
+        if (!prefersReduced) {
+          resolveSphereCollisions(minX, maxX, minY, maxY);
+        }
+
+        for (const e of edges) {
+          const isConnected =
+            focusNode !== null &&
+            (e.from.id === focusNode.id || e.to.id === focusNode.id);
+          const targetAct = isConnected ? 1 : 0;
+          e.activity += (targetAct - e.activity) * 0.15;
+        }
+
+        drawConnectionAmbientLight(focusNode, edges, clock);
+
+        for (const e of edges) {
+          const { cx1, cy1, cx2, cy2 } = getCurve(e);
+
+          ctx.save();
+          ctx.strokeStyle =
+            e.activity > 0.02
+              ? `rgba(255, 65, 65, ${(0.18 + e.activity * 0.78).toFixed(3)})`
+              : "rgba(230, 0, 0, 0.13)";
+          ctx.lineWidth = 1.05 + e.activity * 2.2;
+
+          if (e.activity > 0.15) {
+            ctx.shadowColor = "#E60000";
+            ctx.shadowBlur = 14 * e.activity;
+          }
+
+          ctx.beginPath();
+          ctx.moveTo(e.from.x, e.from.y);
+          ctx.bezierCurveTo(cx1, cy1, cx2, cy2, e.to.x, e.to.y);
+          ctx.stroke();
+
+          if (!prefersReduced && e.activity > 0.22) {
+            for (let pIdx = 0; pIdx < 2; pIdx++) {
+              const t = (clock * 0.85 + e.id * 0.19 + pIdx * 0.5) % 1;
+              const px = cubicAt(t, e.from.x, cx1, cx2, e.to.x);
+              const py = cubicAt(t, e.from.y, cy1, cy2, e.to.y);
+
+              ctx.fillStyle = "#ffffff";
+              ctx.shadowColor = "#ff2e2e";
+              ctx.shadowBlur = 12;
+              ctx.beginPath();
+              ctx.arc(px, py, 2.8 * e.activity, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          ctx.restore();
+        }
+
+        for (const n of nodes) {
+          drawOrbitalMetallicSphere(n, n.highlight, clock);
+        }
+
+        window.requestAnimationFrame(render);
+      };
+
+      window.requestAnimationFrame(render);
+    };
+
+    const initHeroScrollSwap = () => {
+      const heroSection = document.querySelector("[data-hero-section]");
+      const blurTarget = document.querySelector("[data-hero-blur-target]");
+      const scene1 = document.querySelector('[data-hero-scene="1"]');
+      const scene2 = document.querySelector('[data-hero-scene="2"]');
+      if (!heroSection || !scene1 || !scene2) return;
+
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let ticking = false;
+
+      const applyState = () => {
+        ticking = false;
+        const y = window.scrollY || window.pageYOffset || 0;
+        const vh = window.innerHeight || 800;
+
+        if (prefersReduced) {
+          scene1.classList.add("is-active");
+          scene2.classList.remove("is-active");
+          if (blurTarget) blurTarget.style.filter = "none";
+          return;
+        }
+
+        const showSecond = y > 65;
+        scene1.classList.toggle("is-active", !showSecond);
+        scene2.classList.toggle("is-active", showSecond);
+
+        const blurStart = Math.max(180, vh * 0.22);
+        const blurEnd = blurStart + vh * 0.9;
+        const p = Math.min(1, Math.max(0, (y - blurStart) / Math.max(1, blurEnd - blurStart)));
+
+        if (blurTarget) {
+          blurTarget.style.filter = p > 0 ? `blur(${(p * 6).toFixed(1)}px)` : "none";
+        }
+      };
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (!ticking) {
+            window.requestAnimationFrame(applyState);
+            ticking = true;
+          }
+        },
+        { passive: true }
+      );
+      applyState();
+    };
+
+    const bootHero = () => {
+      initHeroScrollSwap();
+      initHeroNeuralNet();
+    };
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bootHero, { once: true });
+    } else {
+      bootHero();
+    }
+    document.addEventListener("astro:page-load", bootHero);
+  })();
+</script>
+
+<style>
+  .hero-scene {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    pointer-events: none;
+    transition:
+      opacity 0.35s ease,
+      transform 0.35s ease;
+  }
+
+  .hero-scene.is-active {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    pointer-events: auto;
+  }
+
+  .hero-puzzle-grid {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
+
+  .hero-puzzle-tile {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.025) 0%,
+      rgba(230, 0, 0, 0.03) 55%,
+      rgba(5, 7, 14, 0.4) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    will-change: transform, opacity;
+    animation: puzzleAssemble 1.15s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) both;
+  }
+
+  .hero-copy-enter {
+    animation: heroCopyFade 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  }
+
+  @keyframes puzzleAssemble {
+    0% {
+      opacity: 0.1;
+      transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0) rotate(var(--rot, 0deg)) scale(0.95);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    }
+  }
+
+  @keyframes heroCopyFade {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 16px, 0);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .cta-orbit-btn {
+    position: relative;
+    padding: 2px;
+    background-color: #e60000;
+    overflow: hidden;
+    transition: background-color 0.25s ease, transform 0.12s ease;
+  }
+
+  .cta-orbit-btn::before {
+    content: "";
+    position: absolute;
+    width: 240%;
+    height: 240%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(0deg);
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg 230deg,
+      rgba(230, 0, 0, 0.65) 275deg,
+      rgba(255, 50, 50, 1) 315deg,
+      rgba(255, 200, 200, 1) 340deg,
+      rgba(255, 40, 40, 0.95) 360deg
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .cta-orbit-inner {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background-color: #e60000;
+    color: #ffffff;
+    transition: background-color 0.28s ease, color 0.28s ease;
+  }
+
+  .cta-orbit-btn:hover {
+    background-color: #05070e;
+  }
+
+  .cta-orbit-btn:hover::before {
+    opacity: 1;
+    animation: neonOrbitSpin 1.1s linear infinite;
+  }
+
+  .cta-orbit-btn:hover .cta-orbit-inner {
+    background-color: #05070e;
+    color: #ffffff;
+  }
+
+  .cta-orbit-btn:active {
+    background-color: #05070e;
+    transform: scale(0.98);
+  }
+
+  .cta-orbit-btn:active::before {
+    opacity: 1;
+    animation: neonOrbitSpin 0.75s linear infinite;
+  }
+
+  @keyframes neonOrbitSpin {
+    0% {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+    100% {
+      transform: translate(-50%, -50%) rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-scene {
+      position: static;
+      transition: none;
+      transform: none;
+    }
+
+    .hero-scene:not(.is-active) {
+      display: none;
+    }
+
+    .hero-puzzle-tile,
+    .hero-copy-enter {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+
+    .cta-orbit-btn:hover::before,
+    .cta-orbit-btn:active::before {
+      animation: none;
+    }
+  }
+</style>

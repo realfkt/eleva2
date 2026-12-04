@@ -1,0 +1,1937 @@
+---
+const pillars = [
+  {
+    number: "1",
+    code: "CLARIDAD · 01",
+    title: "ORGANIZAMOS",
+    stageType: "organize",
+    line: "Definimos qué va primero, qué se detiene y cómo se ordenan tus piezas antes de ejecutar.",
+    detail:
+      "Separamos lo urgente del ruido, ordenamos tu embudo, tus canales y tus flujos de trabajo con IA para que cada movimiento tenga un propósito medible.",
+  },
+  {
+    number: "2",
+    code: "CLARIDAD · 02",
+    title: "ANALIZAMOS",
+    stageType: "analyze",
+    line: "Revisamos datos, cuellos de botella y oportunidades reales con criterio técnico y comercial.",
+    detail:
+      "Medimos qué campaña convierte, qué proceso consume horas manuales y dónde está el mayor retorno para tu negocio antes de escalar.",
+  },
+  {
+    number: "3",
+    code: "CLARIDAD · 03",
+    title: "PRESENTAMOS",
+    stageType: "present",
+    line: "Entregamos un plan accionable, claro y conectado listo para operar sin enredos.",
+    detail:
+      "Mostramos el diagnóstico, la arquitectura propuesta y los próximos pasos concretos para que tú y tu equipo avancen con total control.",
+  },
+];
+
+const outcomes = [
+  {
+    icon: "rocket",
+    topWord: "Prioridades",
+    accentWord: "Claras",
+    description:
+      "Sabes qué importa primero, dónde enfocar la energía y qué oportunidades valen la pena.",
+  },
+  {
+    icon: "spark",
+    topWord: "Mensaje",
+    accentWord: "Más Firme",
+    description:
+      "Explicas tu propuesta con claridad y conectas lo que haces con lo que tu cliente necesita.",
+  },
+  {
+    icon: "compass",
+    topWord: "Plan",
+    accentWord: "Accionable",
+    description:
+      "Conviertes objetivos en pasos concretos y tomas decisiones con mayor seguridad.",
+  },
+];
+
+const storyLines = [
+  "“CUANDO ORDENAMOS QUÉ MOVER",
+  "PRIMERO Y CONECTAMOS EL FLUJO,",
+  "DEJAMOS DE APAGAR INCENDIOS.",
+  "EN SEMANAS PASAMOS DE PRUEBAS",
+  "SUELTAS A UN SISTEMA CLARO",
+  "QUE CONVIERTE CON CONTROL.”",
+];
+
+const serviceCards = [
+  {
+    badge: "90 Minutos",
+    title: "DIAGNÓSTICO DE RUTA",
+    description:
+      "Una sesión enfocada para destrabar una decisión clave, detectar cuellos de botella y definir el próximo paso práctico.",
+    price: "Desde $120.000 CLP",
+    ctaLabel: "RESERVAR SESIÓN",
+    startOffset: 36,
+    delay: 0.0,
+  },
+  {
+    badge: "4 Semanas",
+    title: "SISTEMA EN MARCHA",
+    description:
+      "Implementación estructurada de captación, embudo, automatizaciones y medición para ordenar tu operación comercial.",
+    price: "Desde $490.000 CLP",
+    ctaLabel: "SOLICITAR PROPUESTA",
+    startOffset: 62,
+    delay: 0.1,
+  },
+  {
+    badge: "3 Meses",
+    title: "ESCALAMIENTO CONTINUO",
+    description:
+      "Acompañamiento constante en campañas, flujos con IA y optimización de conversión para crecer con control.",
+    price: "Desde $850.000 CLP",
+    ctaLabel: "CONVERSAR ALCANCE",
+    startOffset: 88,
+    delay: 0.2,
+  },
+];
+
+const whiteSweepColumns = [0, 1, 2, 3, 4];
+
+const processSteps = [
+  {
+    code: "01",
+    title: "Mapear el escenario",
+    description:
+      "Aclaramos qué está funcionando, qué frena el avance y qué resultado buscas en concreto.",
+    fromX: -56,
+  },
+  {
+    code: "02",
+    title: "Detectar el patrón",
+    description:
+      "Conectamos tus fortalezas, canales, datos y oportunidades reales de mayor impacto.",
+    fromX: -24,
+  },
+  {
+    code: "03",
+    title: "Armar el plan",
+    description:
+      "Transformamos la dirección en decisiones claras, hitos y acciones listas para ejecutar.",
+    fromX: 24,
+  },
+  {
+    code: "04",
+    title: "Avanzar con control",
+    description:
+      "Ejecutas con acompañamiento, ajustes medibles y visibilidad real de cada avance.",
+    fromX: 56,
+  },
+];
+---
+
+<section
+  id="como-trabajamos"
+  data-como-trabajamos
+  class="relative bg-white text-[#05070E] overflow-x-clip"
+>
+  <!-- Encabezado fijo: aparece durante la transición y queda nítido al desvanecerse el ruido -->
+  <div
+    data-instant-white-header
+    class="fixed inset-0 z-30 flex items-center justify-center px-4 sm:px-6 lg:px-8 text-center opacity-0 pointer-events-none"
+  >
+    <div
+      class="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-[#05070E]/12 -translate-x-1/2 pointer-events-none"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative z-10 max-w-3xl mx-auto">
+      <div class="inline-flex items-center justify-center rounded-full bg-[#eef2f7]/90 border border-[#05070E]/10 px-4 py-1.5 mb-6">
+        <span class="text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-[0.16em] text-[#05070E]/85">
+          TRABAJEMOS JUNTOS · CLARIDAD DE RUTA
+        </span>
+      </div>
+
+      <h2 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.02] uppercase text-[#05070E] mb-6">
+        PASAMOS DEL RUIDO A{" "}
+        <span class="text-[#E60000]">CLARIDAD TOTAL.</span>
+      </h2>
+
+      <p class="text-base sm:text-xl text-[#05070E]/80 leading-relaxed max-w-2xl mx-auto">
+        Antes de mover presupuesto o automatizar a ciegas, construimos claridad contigo:{" "}
+        <strong class="text-[#05070E] font-semibold">organizamos, analizamos y presentamos</strong>{" "}
+        el camino exacto para tu negocio.
+      </p>
+    </div>
+  </div>
+
+  <!-- Pista de transición con efecto ruido de TV que se desvanece al consolidarse el texto -->
+  <div
+    data-puzzle-transition-track
+    class="relative h-[125vh] bg-[#05070E] select-none pointer-events-none"
+    aria-hidden="true"
+  >
+    <div
+      data-puzzle-stage
+      class="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden"
+    >
+      <div
+        data-puzzle-white-wash
+        class="absolute inset-0 z-10 bg-white opacity-0 pointer-events-none"
+      ></div>
+
+      <div
+        data-tv-noise
+        class="tv-noise-layer absolute inset-0 z-20 opacity-0 pointer-events-none"
+      >
+        <svg class="w-full h-full" aria-hidden="true">
+          <filter id="tvStaticFilter">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.82"
+              numOctaves="3"
+              stitchTiles="stitch"
+              result="noise"
+            />
+            <feColorMatrix
+              type="matrix"
+              values="
+                1 0 0 0 0
+                0 1 0 0 0
+                0 0 1 0 0
+                0 0 0 2.6 -0.85"
+              in="noise"
+            />
+          </filter>
+          <rect width="100%" height="100%" filter="url(#tvStaticFilter)" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pilares al bajar sobre fondo blanco: Organizamos, Analizamos y Presentamos -->
+  <div
+    data-white-section-content
+    class="relative z-20 bg-white pt-12 sm:pt-20 pb-16 sm:pb-24"
+  >
+    <div
+      class="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-[#05070E]/12 -translate-x-1/2 pointer-events-none"
+      aria-hidden="true"
+    ></div>
+
+    <div class="space-y-24 sm:space-y-32">
+      {pillars.map((pillar) => (
+        <article class="relative flex flex-col items-center text-center pt-8 sm:pt-12">
+          <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
+            <span
+              class="select-none pointer-events-none font-extrabold leading-none text-[11rem] sm:text-[15rem] lg:text-[18rem] text-[#eef2f7] -mb-20 sm:-mb-28 lg:-mb-32"
+              aria-hidden="true"
+            >
+              {pillar.number}
+            </span>
+
+            <span class="relative z-10 text-[11px] font-mono uppercase tracking-[0.22em] text-[#05070E]/55 mb-2">
+              {pillar.code}
+            </span>
+
+            <h3 class="relative z-10 text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight uppercase text-[#05070E] mb-5">
+              {pillar.title}
+            </h3>
+
+            <div class="relative z-10 w-44 sm:w-64 h-[2px] bg-[#E60000] mb-6" aria-hidden="true"></div>
+
+            <p class="relative z-10 text-base sm:text-xl font-semibold text-[#05070E] max-w-xl leading-snug mb-3">
+              {pillar.line}
+            </p>
+
+            <p class="relative z-10 text-sm sm:text-base text-[#05070E]/70 max-w-xl leading-relaxed">
+              {pillar.detail}
+            </p>
+          </div>
+
+          <!-- Animación de ancho completo debajo del texto de ORGANIZAMOS -->
+          {pillar.stageType === "organize" && (
+            <div
+              data-organize-stage-wrapper
+              class="relative z-20 w-full mt-12 sm:mt-16 border-y border-[#05070E]/12 bg-[#f5f7fa]"
+            >
+              <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2 flex flex-wrap items-center justify-between gap-3 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.16em]">
+                <span class="inline-flex items-center gap-2 text-[#05070E]/70">
+                  <span class="w-2 h-2 rounded-full bg-[#E60000]"></span>
+                  ARQUITECTURA DE ORDEN · ANCHO COMPLETO
+                </span>
+
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    data-organize-toggle
+                    class="rounded-full bg-[#05070E] hover:bg-[#E60000] text-white px-3 py-1 text-[10px] font-mono uppercase tracking-[0.14em] transition-colors cursor-pointer"
+                  >
+                    ALTERNAR CAOS / ORDEN
+                  </button>
+                  <span data-organize-status-label class="text-[#E60000] font-bold">
+                    ORDENANDO PIEZAS...
+                  </span>
+                </div>
+              </div>
+
+              <div class="relative w-full h-[360px] sm:h-[420px]">
+                <canvas
+                  id="organizeFlowCanvas"
+                  data-organize-canvas
+                  width="1200"
+                  height="420"
+                  class="block w-full h-full cursor-crosshair"
+                ></canvas>
+
+                <div class="pointer-events-none absolute inset-x-0 bottom-4 max-w-5xl mx-auto px-4 grid grid-cols-3 gap-2 sm:gap-4 text-center">
+                  <div class="rounded-lg bg-white/95 border border-[#05070E]/10 py-2 px-3 shadow-xs">
+                    <span class="block text-[9px] font-mono text-[#05070E]/50">BLOQUE 01</span>
+                    <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#05070E]">
+                      CAPTACIÓN & TRÁFICO
+                    </span>
+                  </div>
+                  <div class="rounded-lg bg-white/95 border border-[#E60000]/35 py-2 px-3 shadow-xs">
+                    <span class="block text-[9px] font-mono text-[#E60000]">BLOQUE 02</span>
+                    <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#E60000]">
+                      FLUJOS IA & CRM
+                    </span>
+                  </div>
+                  <div class="rounded-lg bg-white/95 border border-[#05070E]/10 py-2 px-3 shadow-xs">
+                    <span class="block text-[9px] font-mono text-[#05070E]/50">BLOQUE 03</span>
+                    <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#05070E]">
+                      CONVERSIÓN & MÉTRICAS
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          <!-- Animación de ancho completo debajo del texto de ANALIZAMOS -->
+          {pillar.stageType === "analyze" && (
+            <div
+              data-analyze-stage-wrapper
+              class="relative z-20 w-full mt-12 sm:mt-16 border-y border-[#05070E]/12 bg-[#f5f7fa]"
+            >
+              <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2 flex flex-wrap items-center justify-between gap-3 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.16em]">
+                <span class="inline-flex items-center gap-2 text-[#05070E]/70">
+                  <span class="w-2 h-2 rounded-full bg-[#E60000]"></span>
+                  LECTURA DE SEÑALES & CUELLOS DE BOTELLA · ANCHO COMPLETO
+                </span>
+
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    data-analyze-toggle
+                    class="rounded-full bg-[#05070E] hover:bg-[#E60000] text-white px-3 py-1 text-[10px] font-mono uppercase tracking-[0.14em] transition-colors cursor-pointer"
+                  >
+                    ALTERNAR RUIDO / DIAGNÓSTICO
+                  </button>
+                  <span data-analyze-status-label class="text-[#E60000] font-bold">
+                    ESCANEANDO MÉTRICAS...
+                  </span>
+                </div>
+              </div>
+
+              <div class="relative w-full h-[360px] sm:h-[420px]">
+                <canvas
+                  id="analyzeSignalsCanvas"
+                  data-analyze-canvas
+                  width="1200"
+                  height="420"
+                  class="block w-full h-full cursor-crosshair"
+                ></canvas>
+
+                <div class="pointer-events-none absolute inset-x-0 bottom-4 max-w-5xl mx-auto px-4 grid grid-cols-3 gap-2 sm:gap-4 text-center">
+                  <div class="rounded-lg bg-white/95 border border-[#05070E]/10 py-2 px-3 shadow-xs">
+                    <span class="block text-[9px] font-mono text-[#05070E]/50">FOCO 01</span>
+                    <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#05070E]">
+                      SEÑALES & MÉTRICAS
+                    </span>
+                  </div>
+                  <div class="rounded-lg bg-white/95 border border-[#E60000]/35 py-2 px-3 shadow-xs">
+                    <span class="block text-[9px] font-mono text-[#E60000]">FOCO 02</span>
+                    <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#05070E]">
+                      CUELLOS DE BOTELLA
+                    </span>
+                  </div>
+                  <div class="rounded-lg bg-white/95 border border-[#05070E]/10 py-2 px-3 shadow-xs">
+                    <span class="block text-[9px] font-mono text-[#05070E]/50">FOCO 03</span>
+                    <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#05070E]">
+                      RETORNO & PRIORIDAD
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          <!-- Animación de ancho completo debajo del texto de PRESENTAMOS -->
+          {pillar.stageType === "present" && (
+            <div
+              data-present-stage-wrapper
+              class="relative z-20 w-full mt-12 sm:mt-16 border-y border-[#05070E]/12 bg-[#f5f7fa]"
+            >
+              <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2 flex flex-wrap items-center justify-between gap-3 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.16em]">
+                <span class="inline-flex items-center gap-2 text-[#05070E]/70">
+                  <span class="w-2 h-2 rounded-full bg-[#E60000]"></span>
+                  PLAN ACCIONABLE & HOJA DE RUTA · ANCHO COMPLETO
+                </span>
+
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    data-present-toggle
+                    class="rounded-full bg-[#05070E] hover:bg-[#E60000] text-white px-3 py-1 text-[10px] font-mono uppercase tracking-[0.14em] transition-colors cursor-pointer"
+                  >
+                    ALTERNAR BORRADOR / PLAN LISTO
+                  </button>
+                  <span data-present-status-label class="text-[#E60000] font-bold">
+                    CONSOLIDANDO RUTA...
+                  </span>
+                </div>
+              </div>
+
+              <div class="relative w-full h-[360px] sm:h-[420px]">
+                <canvas
+                  id="presentRoadmapCanvas"
+                  data-present-canvas
+                  width="1200"
+                  height="420"
+                  class="block w-full h-full cursor-crosshair"
+                ></canvas>
+
+                <div class="pointer-events-none absolute inset-x-0 bottom-4 max-w-5xl mx-auto px-4 grid grid-cols-3 gap-2 sm:gap-4 text-center">
+                  <div class="rounded-lg bg-white/95 border border-[#05070E]/10 py-2 px-3 shadow-xs">
+                    <span class="block text-[9px] font-mono text-[#05070E]/50">ENTREGA 01</span>
+                    <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#05070E]">
+                      HOJA DE RUTA
+                    </span>
+                  </div>
+                  <div class="rounded-lg bg-white/95 border border-[#E60000]/35 py-2 px-3 shadow-xs">
+                    <span class="block text-[9px] font-mono text-[#E60000]">ENTREGA 02</span>
+                    <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#05070E]">
+                      ARQUITECTURA CLARA
+                    </span>
+                  </div>
+                  <div class="rounded-lg bg-white/95 border border-[#05070E]/10 py-2 px-3 shadow-xs">
+                    <span class="block text-[9px] font-mono text-[#05070E]/50">ENTREGA 03</span>
+                    <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#05070E]">
+                      EJECUCIÓN LISTA
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <!-- Bloque de Resultados + CTA -->
+  <div
+    id="resultados"
+    class="relative z-20 bg-white pt-16 sm:pt-24 pb-24 sm:pb-32 overflow-hidden"
+  >
+    <div
+      class="pointer-events-none select-none absolute inset-x-0 top-24 sm:top-28 flex justify-center overflow-hidden"
+      aria-hidden="true"
+    >
+      <span class="font-black uppercase tracking-tighter leading-none text-[6.5rem] sm:text-[11rem] lg:text-[15rem] text-[#eef2f7] whitespace-nowrap">
+        RESULTADOS
+      </span>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12 mb-20 sm:mb-24">
+        {outcomes.map((item) => (
+          <div class="relative pl-6 border-l border-[#E60000]/75 pt-1">
+            <div class="mb-6 text-[#05070E]" aria-hidden="true">
+              {item.icon === "rocket" && (
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+                  <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+                  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+                  <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+                </svg>
+              )}
+              {item.icon === "spark" && (
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z" />
+                  <path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z" />
+                </svg>
+              )}
+              {item.icon === "compass" && (
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle cx="12" cy="12" r="9" />
+                  <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                </svg>
+              )}
+            </div>
+
+            <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-[1.08] text-[#05070E] mb-4">
+              {item.topWord}
+              <span class="block text-[#E60000]">{item.accentWord}</span>
+            </h3>
+
+            <p class="text-sm sm:text-[15px] text-[#05070E]/75 leading-relaxed max-w-xs">
+              {item.description}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <!-- CTA centrado con color #E60000 y efecto orbital -->
+      <div class="text-center max-w-xl mx-auto">
+        <h3 class="text-2xl sm:text-4xl font-extrabold tracking-tight uppercase text-[#05070E] mb-3">
+          ¿LISTO PARA DAR EL{" "}
+          <span class="text-[#E60000]">SIGUIENTE PASO?</span>
+        </h3>
+
+        <p class="text-xs sm:text-sm text-[#05070E]/70 leading-relaxed mb-7">
+          No necesitas tener todo resuelto hoy. Ya sea ordenar tus campañas, automatizar procesos o conectar tu operación, te ayudamos a definir el camino correcto.
+        </p>
+
+        <a
+          href="#diagnostico"
+          class="btn-chamfer cta-orbit-btn inline-flex items-center justify-center text-[11px] font-bold uppercase tracking-[0.14em] shadow-[0_10px_24px_rgba(230,0,0,0.22)]"
+        >
+          <span class="btn-chamfer cta-orbit-inner px-7 py-3.5">
+            INICIAR CONVERSACIÓN
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Escena limpia con cita resaltada progresivamente al hacer scroll -->
+  <div
+    data-story-reveal-track
+    class="relative z-20 h-[190vh] select-none"
+  >
+    <div class="sticky top-0 h-screen w-full overflow-hidden">
+      <div
+        class="relative w-full h-full flex items-center"
+        style="background: linear-gradient(115deg, #243b4a 0%, #3b5869 42%, #6d7f8d 76%, #495d6b 100%);"
+      >
+        <div class="hidden md:grid grid-cols-4 absolute inset-0 pointer-events-none" aria-hidden="true">
+          <div class="border-r border-white/10 h-full"></div>
+          <div class="border-r border-white/10 h-full"></div>
+          <div class="border-r border-white/10 h-full"></div>
+          <div class="h-full"></div>
+        </div>
+
+        <div class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 flex items-start gap-5 sm:gap-7">
+            <span class="w-[3px] h-12 sm:h-16 bg-[#E60000] shrink-0 mt-2" aria-hidden="true"></span>
+
+            <div>
+              <div class="flex flex-wrap gap-2 mb-5">
+                <span class="px-2.5 py-1 rounded bg-white/15 text-white/85 text-[10px] font-mono uppercase tracking-wider">
+                  Diagnóstico
+                </span>
+                <span class="px-2.5 py-1 rounded bg-white/15 text-white/85 text-[10px] font-mono uppercase tracking-wider">
+                  Estrategia
+                </span>
+                <span class="px-2.5 py-1 rounded bg-white/15 text-white/85 text-[10px] font-mono uppercase tracking-wider">
+                  Automatización IA
+                </span>
+              </div>
+
+              <blockquote
+                aria-label="Testimonio de transformación operativa"
+                class="text-2xl sm:text-4xl lg:text-[2.65rem] font-black uppercase tracking-tight leading-[1.06] mb-6"
+              >
+                {storyLines.map((line, index) => (
+                  <span
+                    data-scroll-highlight-line
+                    data-line-index={index}
+                    class="block text-white/30 transition-colors duration-150"
+                  >
+                    {line}
+                  </span>
+                ))}
+              </blockquote>
+
+              <p class="text-xs sm:text-sm text-white/75 mb-6">
+                Eleva2 · <span class="text-white/55">Operación, Marketing & Flujos Conectados</span>
+              </p>
+
+              <a
+                href="#diagnostico"
+                class="inline-flex items-center justify-center rounded-full bg-white text-[#05070E] hover:bg-[#eef2f7] text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.14em] px-6 py-3 transition-colors"
+              >
+                VER CASO COMPLETO
+              </a>
+            </div>
+          </div>
+
+          <div class="hidden lg:flex lg:col-span-5 justify-end items-end self-end h-[78vh]">
+            <div class="relative w-full max-w-md h-full rounded-t-2xl overflow-hidden border-x border-t border-white/15 bg-[#182833]/80 shadow-[0_20px_50px_rgba(0,0,0,0.35)]">
+              <img
+                src="/images/Eleva2.jpg"
+                alt="Eleva2 · Operación, Marketing y Flujos Conectados"
+                loading="lazy"
+                class="w-full h-full object-cover object-top"
+              />
+              <div
+                class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#182833]/75 via-[#2a4150]/15 to-transparent"
+                aria-hidden="true"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Título con acento inclinado + Cards que suben hasta quedar alineadas -->
+  <div
+    data-cards-align-track
+    class="relative z-20 min-h-[155vh] text-white"
+    style="background: linear-gradient(125deg, #2d495a 0%, #466678 48%, #6d808d 82%, #4a5f6d 100%);"
+  >
+    <div class="hidden md:grid grid-cols-4 absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="border-r border-white/10 h-full"></div>
+      <div class="border-r border-white/10 h-full"></div>
+      <div class="border-r border-white/10 h-full"></div>
+      <div class="h-full"></div>
+    </div>
+
+    <div class="sticky top-0 min-h-screen flex flex-col justify-center py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+      <div class="text-center max-w-4xl mx-auto mb-12 sm:mb-16">
+        <div class="inline-flex items-center justify-center rounded-full bg-white/12 px-4 py-1.5 mb-5">
+          <span class="text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-white/85">
+            SERVICIOS
+          </span>
+        </div>
+
+        <h2 class="text-3xl sm:text-5xl lg:text-[3.4rem] font-black uppercase tracking-tight leading-[1.08] text-white">
+          ELIGE EL{" "}
+          <span class="inline-block bg-[#E60000] text-white px-3 py-0.5 -rotate-2 align-middle shadow-sm">
+            ACOMPAÑAMIENTO
+          </span>{" "}
+          QUE CALZA
+          <span class="block mt-1">CON TU ETAPA ACTUAL.</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7 items-stretch">
+        {serviceCards.map((card) => (
+          <article
+            data-rising-card
+            data-start-offset={card.startOffset}
+            data-card-delay={card.delay}
+            style={`transform: translate3d(0, ${card.startOffset}px, 0);`}
+            class="rounded-xl bg-[#365161]/90 border border-white/15 p-6 sm:p-7 flex flex-col justify-between shadow-[0_18px_38px_rgba(15,26,34,0.28)]"
+          >
+            <div>
+              <div class="inline-flex items-center rounded-full bg-[#4a697b] px-3 py-1 mb-6">
+                <span class="text-[10px] font-semibold text-white/85">
+                  {card.badge}
+                </span>
+              </div>
+
+              <h3 class="text-xl sm:text-2xl font-black uppercase tracking-tight leading-[1.1] text-white mb-4">
+                {card.title}
+              </h3>
+
+              <p class="text-xs sm:text-sm text-white/75 leading-relaxed mb-8">
+                {card.description}
+              </p>
+            </div>
+
+            <div>
+              <p class="text-xs sm:text-sm font-bold text-white mb-5">
+                {card.price}
+              </p>
+
+              <a
+                href="#diagnostico"
+                class="inline-flex items-center justify-center rounded-full bg-white text-[#05070E] hover:bg-[#eef2f7] text-[10px] font-extrabold uppercase tracking-[0.14em] px-5 py-2.5 transition-colors"
+              >
+                {card.ctaLabel}
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Transición azul -> blanco + Luz roja tenue + Animación que baja sobre la zona blanca y ordena el proceso -->
+  <div
+    data-white-wipe-track
+    class="relative z-20 bg-white text-[#05070E]"
+  >
+    <div
+      data-white-wipe-curtain
+      class="relative h-[85vh] overflow-hidden"
+      style="background: linear-gradient(125deg, #2d495a 0%, #466678 52%, #5d7483 100%);"
+    >
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 grid grid-cols-5 h-full"
+      >
+        {whiteSweepColumns.map((colIdx) => (
+          <div
+            data-white-wipe-col
+            data-col-index={colIdx}
+            class="h-full bg-white border-x border-white/20"
+            style="transform: translate3d(0, 100%, 0);"
+          ></div>
+        ))}
+      </div>
+
+      <!-- Luz roja tenue que aparece al iniciar la transición azul -> blanco -->
+      <div
+        data-red-transition-glow
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-0 bottom-0 h-32 opacity-0"
+        style="background: radial-gradient(ellipse at 50% 85%, rgba(230, 0, 0, 0.34) 0%, rgba(230, 0, 0, 0.12) 48%, transparent 76%);"
+      ></div>
+    </div>
+
+    <div
+      data-process-stage
+      class="relative bg-white pt-6 sm:pt-10 pb-28 sm:pb-36 overflow-hidden"
+    >
+      <!-- Escenario animado de ancho completo que baja en la zona blanca desde la luz roja -->
+      <div
+        data-process-drop-stage
+        class="relative z-20 w-full mb-12 sm:mb-16 border-y border-[#05070E]/12 bg-[#f5f7fa]"
+        style="transform: translate3d(0, -48px, 0); opacity: 0.25;"
+      >
+        <!-- Resplandor rojo superior que conecta con la transición -->
+        <div
+          data-process-top-red-light
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-x-0 top-0 h-20 opacity-0"
+          style="background: radial-gradient(ellipse at 50% 0%, rgba(230, 0, 0, 0.28) 0%, rgba(230, 0, 0, 0.08) 55%, transparent 80%);"
+        ></div>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2 flex flex-wrap items-center justify-between gap-3 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.16em]">
+          <span class="inline-flex items-center gap-2 text-[#05070E]/70">
+            <span class="w-2 h-2 rounded-full bg-[#E60000]"></span>
+            DESPLIEGUE DEL PROCESO · CAÍDA & ORDEN
+          </span>
+
+          <span data-process-drop-status class="text-[#E60000] font-bold">
+            BAJANDO SECUENCIA...
+          </span>
+        </div>
+
+        <div class="relative w-full h-[290px] sm:h-[340px]">
+          <canvas
+            id="processDropCanvas"
+            data-process-drop-canvas
+            width="1200"
+            height="340"
+            class="block w-full h-full cursor-crosshair"
+          ></canvas>
+
+          <div class="pointer-events-none absolute inset-x-0 bottom-3 max-w-5xl mx-auto px-4 grid grid-cols-4 gap-2 text-center">
+            <div class="rounded-lg bg-white/95 border border-[#05070E]/10 py-1.5 px-2 shadow-xs">
+              <span class="block text-[8px] font-mono text-[#05070E]/50">PASO 01</span>
+              <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#05070E]">
+                ESCENARIO
+              </span>
+            </div>
+            <div class="rounded-lg bg-white/95 border border-[#E60000]/35 py-1.5 px-2 shadow-xs">
+              <span class="block text-[8px] font-mono text-[#E60000]">PASO 02</span>
+              <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#E60000]">
+                PATRÓN
+              </span>
+            </div>
+            <div class="rounded-lg bg-white/95 border border-[#05070E]/10 py-1.5 px-2 shadow-xs">
+              <span class="block text-[8px] font-mono text-[#05070E]/50">PASO 03</span>
+              <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#05070E]">
+                PLAN
+              </span>
+            </div>
+            <div class="rounded-lg bg-white/95 border border-[#05070E]/10 py-1.5 px-2 shadow-xs">
+              <span class="block text-[8px] font-mono text-[#05070E]/50">PASO 04</span>
+              <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#05070E]">
+                CONTROL
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="pointer-events-none select-none absolute inset-x-0 top-52 sm:top-64 flex justify-center overflow-hidden"
+        aria-hidden="true"
+      >
+        <span class="font-black uppercase tracking-tighter leading-none text-[6rem] sm:text-[10.5rem] lg:text-[14rem] text-[#eef2f7] whitespace-nowrap">
+          EL PROCESO
+        </span>
+      </div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          data-process-header
+          class="text-center max-w-3xl mx-auto mb-20 sm:mb-24"
+          style="transform: translate3d(0, -24px, 0); opacity: 0.35;"
+        >
+          <div class="inline-flex items-center justify-center rounded-full bg-[#eef2f7] px-4 py-1.5 mb-5">
+            <span class="text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-[#05070E]/80">
+              EL PROCESO
+            </span>
+          </div>
+
+          <h2 class="text-3xl sm:text-5xl lg:text-[3.4rem] font-black uppercase tracking-tight leading-[1.06] text-[#05070E]">
+            UN PROCESO CLARO DE LA
+            <span class="block mt-1">
+              INCERTIDUMBRE A LA <span class="text-[#E60000]">ACCIÓN.</span>
+            </span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+          {processSteps.map((step, idx) => (
+            <div
+              data-process-step-card
+              data-step-from-x={step.fromX}
+              data-step-index={idx}
+              style={`transform: translate3d(${step.fromX}px, 24px, 0); opacity: 0.25;`}
+              class="relative pl-6 border-l border-[#E60000]/75 pt-1"
+            >
+              <span class="block text-xs font-bold text-[#E60000] mb-6">
+                {step.code}
+              </span>
+
+              <h3 class="text-2xl sm:text-[1.7rem] font-extrabold tracking-tight leading-[1.1] text-[#05070E] mb-4 max-w-[11ch]">
+                {step.title}
+              </h3>
+
+              <p class="text-xs sm:text-sm text-[#05070E]/75 leading-relaxed max-w-[26ch]">
+                {step.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const bootComoTrabajamos = () => {
+      const track = document.querySelector("[data-puzzle-transition-track]");
+      const whiteWash = document.querySelector("[data-puzzle-white-wash]");
+      const tvNoise = document.querySelector("[data-tv-noise]");
+      const instantHeader = document.querySelector("[data-instant-white-header]");
+
+      const storyTrack = document.querySelector("[data-story-reveal-track]");
+      const highlightLines = Array.from(document.querySelectorAll("[data-scroll-highlight-line]"));
+
+      const cardsTrack = document.querySelector("[data-cards-align-track]");
+      const risingCards = Array.from(document.querySelectorAll("[data-rising-card]"));
+
+      const wipeTrack = document.querySelector("[data-white-wipe-track]");
+      const wipeCols = Array.from(document.querySelectorAll("[data-white-wipe-col]"));
+      const redGlow = document.querySelector("[data-red-transition-glow]");
+      const processStage = document.querySelector("[data-process-stage]");
+      const dropStage = document.querySelector("[data-process-drop-stage]");
+      const topRedLight = document.querySelector("[data-process-top-red-light]");
+      const dropCanvas = document.getElementById("processDropCanvas");
+      const dropStatus = document.querySelector("[data-process-drop-status]");
+      const processHeader = document.querySelector("[data-process-header]");
+      const processStepCards = Array.from(document.querySelectorAll("[data-process-step-card]"));
+
+      // 01 · ORGANIZAMOS
+      const organizeWrapper = document.querySelector("[data-organize-stage-wrapper]");
+      const organizeCanvas = document.getElementById("organizeFlowCanvas");
+      const organizeStatus = document.querySelector("[data-organize-status-label]");
+      const organizeToggle = document.querySelector("[data-organize-toggle]");
+
+      // 02 · ANALIZAMOS
+      const analyzeWrapper = document.querySelector("[data-analyze-stage-wrapper]");
+      const analyzeCanvas = document.getElementById("analyzeSignalsCanvas");
+      const analyzeStatus = document.querySelector("[data-analyze-status-label]");
+      const analyzeToggle = document.querySelector("[data-analyze-toggle]");
+
+      // 03 · PRESENTAMOS
+      const presentWrapper = document.querySelector("[data-present-stage-wrapper]");
+      const presentCanvas = document.getElementById("presentRoadmapCanvas");
+      const presentStatus = document.querySelector("[data-present-status-label]");
+      const presentToggle = document.querySelector("[data-present-toggle]");
+
+      let forcedOrderState = null;
+      let targetOrder = 0.25;
+      let currentOrder = 0.25;
+
+      let forcedAnalyzeState = null;
+      let targetAnalyze = 0.25;
+      let currentAnalyze = 0.25;
+
+      let forcedPresentState = null;
+      let targetPresent = 0.25;
+      let currentPresent = 0.25;
+
+      let targetProcessDrop = 0.15;
+      let currentProcessDrop = 0.15;
+
+      if (organizeToggle) {
+        organizeToggle.addEventListener("click", () => {
+          forcedOrderState = forcedOrderState === null ? true : !forcedOrderState;
+        });
+      }
+
+      if (analyzeToggle) {
+        analyzeToggle.addEventListener("click", () => {
+          forcedAnalyzeState = forcedAnalyzeState === null ? true : !forcedAnalyzeState;
+        });
+      }
+
+      if (presentToggle) {
+        presentToggle.addEventListener("click", () => {
+          forcedPresentState = forcedPresentState === null ? true : !forcedPresentState;
+        });
+      }
+
+      // --- 1. Canvas ORGANIZAMOS ---
+      if (organizeCanvas instanceof HTMLCanvasElement && !organizeCanvas.dataset.initialized) {
+        organizeCanvas.dataset.initialized = "true";
+        const ctx = organizeCanvas.getContext("2d");
+
+        const chipLabels = [
+          "ADS", "CRM", "LEADS", "IA", "DATA", "WEB",
+          "EMBUDO", "KPI", "FLUJO", "VENTAS", "SEO", "N8N"
+        ];
+
+        const cols = 6;
+        const rows = 4;
+        const nodes = [];
+        let canvasW = organizeCanvas.clientWidth || 1200;
+        let canvasH = organizeCanvas.clientHeight || 420;
+        let pointerX = -9999;
+        let pointerY = -9999;
+
+        const rebuildLayout = () => {
+          const rect = organizeCanvas.getBoundingClientRect();
+          canvasW = Math.max(320, rect.width || window.innerWidth || 1200);
+          canvasH = Math.max(300, rect.height || 420);
+
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          organizeCanvas.width = Math.floor(canvasW * dpr);
+          organizeCanvas.height = Math.floor(canvasH * dpr);
+          if (ctx) {
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+
+          nodes.length = 0;
+          const marginX = Math.max(48, canvasW * 0.08);
+          const topY = 54;
+          const bottomY = canvasH - 86;
+          const spanX = Math.max(220, canvasW - marginX * 2);
+          const spanY = Math.max(120, bottomY - topY);
+
+          for (let i = 0; i < cols * rows; i++) {
+            const c = i % cols;
+            const r = Math.floor(i / cols);
+            const groupIdx = Math.floor(c / 2);
+            const groupOffset = (groupIdx - 1) * Math.min(44, canvasW * 0.035);
+
+            const ordX = marginX + (c / (cols - 1)) * spanX + groupOffset;
+            const ordY = topY + (r / (rows - 1)) * spanY;
+
+            const chaosX = 40 + Math.random() * Math.max(100, canvasW - 80);
+            const chaosY = 30 + Math.random() * Math.max(100, canvasH - 110);
+
+            nodes.push({
+              x: chaosX,
+              y: chaosY,
+              chaosX,
+              chaosY,
+              ordX,
+              ordY,
+              c,
+              r,
+              isTag: i % 2 === 0,
+              tag: chipLabels[(i / 2) % chipLabels.length] || "RUTA",
+              angle: Math.random() * Math.PI * 2,
+              vel: 0.01 + Math.random() * 0.012,
+            });
+          }
+        };
+
+        rebuildLayout();
+        window.addEventListener("resize", rebuildLayout, { passive: true });
+
+        organizeCanvas.addEventListener("pointermove", (e) => {
+          const rect = organizeCanvas.getBoundingClientRect();
+          pointerX = e.clientX - rect.left;
+          pointerY = e.clientY - rect.top;
+        });
+
+        organizeCanvas.addEventListener("pointerleave", () => {
+          pointerX = -9999;
+          pointerY = -9999;
+        });
+
+        let clock = 0;
+        const drawFrame = () => {
+          clock += 0.016;
+          if (ctx) {
+            ctx.clearRect(0, 0, canvasW, canvasH);
+            currentOrder += (targetOrder - currentOrder) * 0.1;
+
+            ctx.strokeStyle = "rgba(5, 7, 14, 0.08)";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(canvasW / 2, 0);
+            ctx.lineTo(canvasW / 2, canvasH);
+            ctx.stroke();
+
+            for (let i = 0; i < nodes.length; i++) {
+              const n = nodes[i];
+              n.angle += n.vel;
+
+              const wanderX = Math.cos(n.angle) * 28 * (1 - currentOrder);
+              const wanderY = Math.sin(n.angle * 1.3) * 18 * (1 - currentOrder);
+
+              let goalX = n.chaosX + wanderX + (n.ordX - (n.chaosX + wanderX)) * currentOrder;
+              let goalY = n.chaosY + wanderY + (n.ordY - (n.chaosY + wanderY)) * currentOrder;
+
+              const dx = goalX - pointerX;
+              const dy = goalY - pointerY;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 105 && dist > 0.1) {
+                const repulse = ((105 - dist) / 105) * 18;
+                goalX += (dx / dist) * repulse;
+                goalY += (dy / dist) * repulse;
+              }
+
+              n.x += (goalX - n.x) * 0.14;
+              n.y += (goalY - n.y) * 0.14;
+            }
+
+            if (currentOrder > 0.15) {
+              for (let i = 0; i < nodes.length; i++) {
+                const a = nodes[i];
+                if (a.c < cols - 1) {
+                  const b = nodes[i + 1];
+                  const isConnector = a.c === 1 || a.c === 3;
+                  ctx.strokeStyle = isConnector
+                    ? `rgba(230, 0, 0, ${(0.18 + currentOrder * 0.42).toFixed(3)})`
+                    : `rgba(5, 7, 14, ${(0.08 + currentOrder * 0.16).toFixed(3)})`;
+                  ctx.lineWidth = isConnector ? 1.5 : 1;
+                  ctx.beginPath();
+                  ctx.moveTo(a.x, a.y);
+                  ctx.lineTo(b.x, b.y);
+                  ctx.stroke();
+
+                  if (currentOrder > 0.45 && a.r % 2 === 0) {
+                    const t = (clock * 0.7 + a.c * 0.2) % 1;
+                    const px = a.x + (b.x - a.x) * t;
+                    const py = a.y + (b.y - a.y) * t;
+                    ctx.fillStyle = "#E60000";
+                    ctx.beginPath();
+                    ctx.arc(px, py, 2.5, 0, Math.PI * 2);
+                    ctx.fill();
+                  }
+                }
+              }
+            }
+
+            for (let i = 0; i < nodes.length; i++) {
+              const n = nodes[i];
+              if (n.isTag) {
+                const pillW = 54;
+                const pillH = 22;
+                const rx = n.x - pillW / 2;
+                const ry = n.y - pillH / 2;
+
+                ctx.fillStyle = currentOrder > 0.65 ? "#ffffff" : "rgba(255,255,255,0.85)";
+                ctx.strokeStyle = currentOrder > 0.65 ? "rgba(230, 0, 0, 0.45)" : "rgba(5, 7, 14, 0.16)";
+                ctx.lineWidth = 1;
+
+                ctx.beginPath();
+                ctx.roundRect(rx, ry, pillW, pillH, 6);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.font = "700 9px ui-monospace, SFMono-Regular, Menlo, monospace";
+                ctx.fillStyle = currentOrder > 0.65 ? "#05070E" : "rgba(5, 7, 14, 0.7)";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillText(n.tag, n.x, n.y + 0.5);
+              } else {
+                ctx.fillStyle = currentOrder > 0.6 ? "#E60000" : "rgba(5, 7, 14, 0.35)";
+                ctx.beginPath();
+                ctx.arc(n.x, n.y, 3.2, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+          }
+
+          window.requestAnimationFrame(drawFrame);
+        };
+
+        window.requestAnimationFrame(drawFrame);
+      }
+
+      // --- 2. Canvas ANALIZAMOS ---
+      if (analyzeCanvas instanceof HTMLCanvasElement && !analyzeCanvas.dataset.initialized) {
+        analyzeCanvas.dataset.initialized = "true";
+        const ctx = analyzeCanvas.getContext("2d");
+
+        const metrics = [
+          "CPA", "ROAS", "CTR", "CVR", "LTV", "CAC",
+          "FRICCIÓN", "TIEMPO", "EMB.1", "EMB.2", "ROI", "FUGA"
+        ];
+
+        const cols = 6;
+        const rows = 4;
+        const probes = [];
+        let canvasW = analyzeCanvas.clientWidth || 1200;
+        let canvasH = analyzeCanvas.clientHeight || 420;
+        let pointerX = -9999;
+        let pointerY = -9999;
+
+        const rebuildAnalyzeLayout = () => {
+          const rect = analyzeCanvas.getBoundingClientRect();
+          canvasW = Math.max(320, rect.width || window.innerWidth || 1200);
+          canvasH = Math.max(300, rect.height || 420);
+
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          analyzeCanvas.width = Math.floor(canvasW * dpr);
+          analyzeCanvas.height = Math.floor(canvasH * dpr);
+          if (ctx) {
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+
+          probes.length = 0;
+          const marginX = Math.max(52, canvasW * 0.08);
+          const topY = 54;
+          const bottomY = canvasH - 86;
+          const spanX = Math.max(220, canvasW - marginX * 2);
+          const spanY = Math.max(120, bottomY - topY);
+
+          for (let i = 0; i < cols * rows; i++) {
+            const c = i % cols;
+            const r = Math.floor(i / cols);
+            const groupIdx = Math.floor(c / 2);
+            const groupOffset = (groupIdx - 1) * Math.min(44, canvasW * 0.035);
+
+            const ordX = marginX + (c / (cols - 1)) * spanX + groupOffset;
+            const ordY = topY + (r / (rows - 1)) * spanY;
+
+            const chaosX = 40 + Math.random() * Math.max(100, canvasW - 80);
+            const chaosY = 30 + Math.random() * Math.max(100, canvasH - 110);
+
+            const isBottleneck = (c === 2 && r === 1) || (c === 3 && r === 2) || (c === 1 && r === 3);
+
+            probes.push({
+              x: chaosX,
+              y: chaosY,
+              chaosX,
+              chaosY,
+              ordX,
+              ordY,
+              c,
+              r,
+              isTag: i % 2 === 0,
+              isBottleneck,
+              label: metrics[(i / 2) % metrics.length] || "KPI",
+              phase: Math.random() * Math.PI * 2,
+              speed: 0.012 + Math.random() * 0.012,
+            });
+          }
+        };
+
+        rebuildAnalyzeLayout();
+        window.addEventListener("resize", rebuildAnalyzeLayout, { passive: true });
+
+        analyzeCanvas.addEventListener("pointermove", (e) => {
+          const rect = analyzeCanvas.getBoundingClientRect();
+          pointerX = e.clientX - rect.left;
+          pointerY = e.clientY - rect.top;
+        });
+
+        analyzeCanvas.addEventListener("pointerleave", () => {
+          pointerX = -9999;
+          pointerY = -9999;
+        });
+
+        let clock = 0;
+        const drawAnalyzeFrame = () => {
+          clock += 0.016;
+          if (ctx) {
+            ctx.clearRect(0, 0, canvasW, canvasH);
+            currentAnalyze += (targetAnalyze - currentAnalyze) * 0.1;
+
+            ctx.strokeStyle = "rgba(5, 7, 14, 0.08)";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(canvasW / 2, 0);
+            ctx.lineTo(canvasW / 2, canvasH);
+            ctx.stroke();
+
+            const scanX = pointerX > 0 && pointerX < canvasW
+              ? pointerX
+              : ((clock * 140) % Math.max(200, canvasW - 120)) + 60;
+
+            if (currentAnalyze > 0.2) {
+              ctx.save();
+              ctx.strokeStyle = `rgba(230, 0, 0, ${(0.14 + currentAnalyze * 0.28).toFixed(3)})`;
+              ctx.lineWidth = 1.5;
+              ctx.setLineDash([4, 4]);
+              ctx.beginPath();
+              ctx.moveTo(scanX, 16);
+              ctx.lineTo(scanX, canvasH - 68);
+              ctx.stroke();
+              ctx.restore();
+            }
+
+            for (let i = 0; i < probes.length; i++) {
+              const p = probes[i];
+              p.phase += p.speed;
+
+              const wanderX = Math.cos(p.phase) * 26 * (1 - currentAnalyze);
+              const wanderY = Math.sin(p.phase * 1.25) * 18 * (1 - currentAnalyze);
+
+              let goalX = p.chaosX + wanderX + (p.ordX - (p.chaosX + wanderX)) * currentAnalyze;
+              let goalY = p.chaosY + wanderY + (p.ordY - (p.chaosY + wanderY)) * currentAnalyze;
+
+              const dx = goalX - pointerX;
+              const dy = goalY - pointerY;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 105 && dist > 0.1) {
+                const repulse = ((105 - dist) / 105) * 16;
+                goalX += (dx / dist) * repulse;
+                goalY += (dy / dist) * repulse;
+              }
+
+              p.x += (goalX - p.x) * 0.14;
+              p.y += (goalY - p.y) * 0.14;
+            }
+
+            if (currentAnalyze > 0.15) {
+              for (let i = 0; i < probes.length; i++) {
+                const a = probes[i];
+                if (a.c < cols - 1) {
+                  const b = probes[i + 1];
+                  const nearScan = Math.abs(a.x - scanX) < 95 || Math.abs(b.x - scanX) < 95;
+                  ctx.strokeStyle = nearScan
+                    ? `rgba(230, 0, 0, ${(0.25 + currentAnalyze * 0.45).toFixed(3)})`
+                    : `rgba(5, 7, 14, ${(0.08 + currentAnalyze * 0.14).toFixed(3)})`;
+                  ctx.lineWidth = nearScan ? 1.6 : 1;
+                  ctx.beginPath();
+                  ctx.moveTo(a.x, a.y);
+                  ctx.lineTo(b.x, b.y);
+                  ctx.stroke();
+                }
+              }
+            }
+
+            for (let i = 0; i < probes.length; i++) {
+              const p = probes[i];
+              const isScanned = Math.abs(p.x - scanX) < 65 && currentAnalyze > 0.35;
+
+              if (p.isTag) {
+                const pillW = 60;
+                const pillH = 22;
+                const rx = p.x - pillW / 2;
+                const ry = p.y - pillH / 2;
+
+                ctx.fillStyle = isScanned ? "#fff5f5" : "#ffffff";
+                ctx.strokeStyle = isScanned || p.isBottleneck
+                  ? "rgba(230, 0, 0, 0.65)"
+                  : "rgba(5, 7, 14, 0.16)";
+                ctx.lineWidth = isScanned ? 1.5 : 1;
+
+                ctx.beginPath();
+                ctx.roundRect(rx, ry, pillW, pillH, 6);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.font = "700 9px ui-monospace, SFMono-Regular, Menlo, monospace";
+                ctx.fillStyle = isScanned ? "#E60000" : "#05070E";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillText(p.label, p.x, p.y + 0.5);
+              } else {
+                if (p.isBottleneck && currentAnalyze > 0.35) {
+                  const pulseR = 7 + Math.sin(clock * 4) * 2.5;
+                  ctx.strokeStyle = "rgba(230, 0, 0, 0.55)";
+                  ctx.lineWidth = 1.4;
+                  ctx.beginPath();
+                  ctx.arc(p.x, p.y, pulseR, 0, Math.PI * 2);
+                  ctx.stroke();
+                }
+
+                ctx.fillStyle = isScanned || p.isBottleneck ? "#E60000" : "rgba(5, 7, 14, 0.35)";
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.isBottleneck ? 4 : 3, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+          }
+
+          window.requestAnimationFrame(drawAnalyzeFrame);
+        };
+
+        window.requestAnimationFrame(drawAnalyzeFrame);
+      }
+
+      // --- 3. Canvas PRESENTAMOS ---
+      if (presentCanvas instanceof HTMLCanvasElement && !presentCanvas.dataset.initialized) {
+        presentCanvas.dataset.initialized = "true";
+        const ctx = presentCanvas.getContext("2d");
+
+        const milestones = [
+          "PLAN", "RUTA", "HITOS", "ALCANCE", "FASES", "GUÍA",
+          "LISTO", "ACCIÓN", "PASO 1", "PASO 2", "CONTROL", "META"
+        ];
+
+        const cols = 6;
+        const rows = 4;
+        const steps = [];
+        let canvasW = presentCanvas.clientWidth || 1200;
+        let canvasH = presentCanvas.clientHeight || 420;
+        let pointerX = -9999;
+        let pointerY = -9999;
+
+        const rebuildPresentLayout = () => {
+          const rect = presentCanvas.getBoundingClientRect();
+          canvasW = Math.max(320, rect.width || window.innerWidth || 1200);
+          canvasH = Math.max(300, rect.height || 420);
+
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          presentCanvas.width = Math.floor(canvasW * dpr);
+          presentCanvas.height = Math.floor(canvasH * dpr);
+          if (ctx) {
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+
+          steps.length = 0;
+          const marginX = Math.max(52, canvasW * 0.08);
+          const topY = 54;
+          const bottomY = canvasH - 86;
+          const spanX = Math.max(220, canvasW - marginX * 2);
+          const spanY = Math.max(120, bottomY - topY);
+
+          for (let i = 0; i < cols * rows; i++) {
+            const c = i % cols;
+            const r = Math.floor(i / cols);
+            const groupIdx = Math.floor(c / 2);
+            const groupOffset = (groupIdx - 1) * Math.min(44, canvasW * 0.035);
+
+            const ordX = marginX + (c / (cols - 1)) * spanX + groupOffset;
+            const ordY = topY + (r / (rows - 1)) * spanY;
+
+            const chaosX = 40 + Math.random() * Math.max(100, canvasW - 80);
+            const chaosY = 30 + Math.random() * Math.max(100, canvasH - 110);
+
+            steps.push({
+              x: chaosX,
+              y: chaosY,
+              chaosX,
+              chaosY,
+              ordX,
+              ordY,
+              c,
+              r,
+              isTag: i % 2 === 0,
+              label: milestones[(i / 2) % milestones.length] || "PLAN",
+              angle: Math.random() * Math.PI * 2,
+              vel: 0.01 + Math.random() * 0.012,
+            });
+          }
+        };
+
+        rebuildPresentLayout();
+        window.addEventListener("resize", rebuildPresentLayout, { passive: true });
+
+        presentCanvas.addEventListener("pointermove", (e) => {
+          const rect = presentCanvas.getBoundingClientRect();
+          pointerX = e.clientX - rect.left;
+          pointerY = e.clientY - rect.top;
+        });
+
+        presentCanvas.addEventListener("pointerleave", () => {
+          pointerX = -9999;
+          pointerY = -9999;
+        });
+
+        let clock = 0;
+        const drawPresentFrame = () => {
+          clock += 0.016;
+          if (ctx) {
+            ctx.clearRect(0, 0, canvasW, canvasH);
+            currentPresent += (targetPresent - currentPresent) * 0.1;
+
+            ctx.strokeStyle = "rgba(5, 7, 14, 0.08)";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(canvasW / 2, 0);
+            ctx.lineTo(canvasW / 2, canvasH);
+            ctx.stroke();
+
+            for (let i = 0; i < steps.length; i++) {
+              const s = steps[i];
+              s.angle += s.vel;
+
+              const wanderX = Math.cos(s.angle) * 28 * (1 - currentPresent);
+              const wanderY = Math.sin(s.angle * 1.2) * 18 * (1 - currentPresent);
+
+              let goalX = s.chaosX + wanderX + (s.ordX - (s.chaosX + wanderX)) * currentPresent;
+              let goalY = s.chaosY + wanderY + (s.ordY - (s.chaosY + wanderY)) * currentPresent;
+
+              const dx = goalX - pointerX;
+              const dy = goalY - pointerY;
+              const dist = Math.hypot(dx, dy);
+              if (dist < 105 && dist > 0.1) {
+                const repulse = ((105 - dist) / 105) * 16;
+                goalX += (dx / dist) * repulse;
+                goalY += (dy / dist) * repulse;
+              }
+
+              s.x += (goalX - s.x) * 0.14;
+              s.y += (goalY - s.y) * 0.14;
+            }
+
+            if (currentPresent > 0.15) {
+              for (let i = 0; i < steps.length; i++) {
+                const a = steps[i];
+                if (a.c < cols - 1) {
+                  const b = steps[i + 1];
+                  const isMainPath = a.r === 1 || a.c === 2;
+                  ctx.strokeStyle = isMainPath
+                    ? `rgba(230, 0, 0, ${(0.22 + currentPresent * 0.48).toFixed(3)})`
+                    : `rgba(5, 7, 14, ${(0.08 + currentPresent * 0.16).toFixed(3)})`;
+                  ctx.lineWidth = isMainPath ? 1.6 : 1;
+                  ctx.beginPath();
+                  ctx.moveTo(a.x, a.y);
+                  ctx.lineTo(b.x, b.y);
+                  ctx.stroke();
+
+                  if (currentPresent > 0.45 && a.r === 1) {
+                    const t = (clock * 0.75 + a.c * 0.2) % 1;
+                    const px = a.x + (b.x - a.x) * t;
+                    const py = a.y + (b.y - a.y) * t;
+                    ctx.fillStyle = "#E60000";
+                    ctx.beginPath();
+                    ctx.arc(px, py, 2.5, 0, Math.PI * 2);
+                    ctx.fill();
+                  }
+                }
+              }
+            }
+
+            for (let i = 0; i < steps.length; i++) {
+              const s = steps[i];
+              if (s.isTag) {
+                const pillW = 58;
+                const pillH = 22;
+                const rx = s.x - pillW / 2;
+                const ry = s.y - pillH / 2;
+
+                ctx.fillStyle = currentPresent > 0.65 ? "#ffffff" : "rgba(255,255,255,0.85)";
+                ctx.strokeStyle = currentPresent > 0.65 ? "rgba(230, 0, 0, 0.5)" : "rgba(5, 7, 14, 0.16)";
+                ctx.lineWidth = 1;
+
+                ctx.beginPath();
+                ctx.roundRect(rx, ry, pillW, pillH, 6);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.font = "700 9px ui-monospace, SFMono-Regular, Menlo, monospace";
+                ctx.fillStyle = currentPresent > 0.65 ? "#05070E" : "rgba(5, 7, 14, 0.7)";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillText(s.label, s.x, s.y + 0.5);
+              } else {
+                ctx.fillStyle = currentPresent > 0.6 ? "#E60000" : "rgba(5, 7, 14, 0.35)";
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, 3.2, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+          }
+
+          window.requestAnimationFrame(drawPresentFrame);
+        };
+
+        window.requestAnimationFrame(drawPresentFrame);
+      }
+
+      // --- 4. Canvas DESPLIEGUE DEL PROCESO (baja en zona blanca y ordena las piezas) ---
+      if (dropCanvas instanceof HTMLCanvasElement && !dropCanvas.dataset.initialized) {
+        dropCanvas.dataset.initialized = "true";
+        const ctx = dropCanvas.getContext("2d");
+
+        const processLabels = [
+          "01·MAPA", "02·PATRÓN", "03·PLAN", "04·CONTROL",
+          "ALCANCE", "HITOS", "FLUJO", "ACCIÓN"
+        ];
+
+        const cols = 8;
+        const rows = 2;
+        const items = [];
+        let canvasW = dropCanvas.clientWidth || 1200;
+        let canvasH = dropCanvas.clientHeight || 340;
+
+        const rebuildDropLayout = () => {
+          const rect = dropCanvas.getBoundingClientRect();
+          canvasW = Math.max(320, rect.width || window.innerWidth || 1200);
+          canvasH = Math.max(260, rect.height || 340);
+
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          dropCanvas.width = Math.floor(canvasW * dpr);
+          dropCanvas.height = Math.floor(canvasH * dpr);
+          if (ctx) {
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+
+          items.length = 0;
+          const marginX = Math.max(54, canvasW * 0.08);
+          const topY = 42;
+          const bottomY = canvasH - 76;
+          const spanX = Math.max(220, canvasW - marginX * 2);
+          const spanY = Math.max(85, bottomY - topY);
+
+          for (let i = 0; i < cols * rows; i++) {
+            const c = i % cols;
+            const r = Math.floor(i / cols);
+            const ordX = marginX + (c / (cols - 1)) * spanX;
+            const ordY = topY + (r / (rows - 1)) * spanY;
+
+            const dropStartX = canvasW * 0.5 + (c - (cols - 1) / 2) * 34 + (Math.random() - 0.5) * 60;
+            const dropStartY = -24 - r * 22;
+
+            items.push({
+              x: dropStartX,
+              y: dropStartY,
+              dropStartX,
+              dropStartY,
+              ordX,
+              ordY,
+              c,
+              r,
+              isTag: r === 0,
+              label: processLabels[c % processLabels.length] || "PASO",
+              phase: i * 0.55,
+            });
+          }
+        };
+
+        rebuildDropLayout();
+        window.addEventListener("resize", rebuildDropLayout, { passive: true });
+
+        let clock = 0;
+        const drawDropFrame = () => {
+          clock += 0.016;
+          if (ctx) {
+            ctx.clearRect(0, 0, canvasW, canvasH);
+            currentProcessDrop += (targetProcessDrop - currentProcessDrop) * 0.1;
+
+            const grad = ctx.createLinearGradient(0, 0, 0, canvasH * 0.72);
+            grad.addColorStop(0, `rgba(230, 0, 0, ${(0.24 * (1 - currentProcessDrop * 0.45)).toFixed(3)})`);
+            grad.addColorStop(0.55, `rgba(230, 0, 0, ${(0.07 * (1 - currentProcessDrop * 0.4)).toFixed(3)})`);
+            grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvasW, canvasH);
+
+            for (let i = 0; i < items.length; i++) {
+              const it = items[i];
+              const stagger = (it.c / cols) * 0.25;
+              const localP = Math.min(1, Math.max(0, (currentProcessDrop - stagger) / 0.75));
+              const eased = 1 - Math.pow(1 - localP, 2.2);
+
+              const goalX = it.dropStartX + (it.ordX - it.dropStartX) * eased;
+              const goalY = it.dropStartY + (it.ordY - it.dropStartY) * eased;
+
+              it.x += (goalX - it.x) * 0.16;
+              it.y += (goalY - it.y) * 0.16;
+            }
+
+            if (currentProcessDrop > 0.2) {
+              for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols - 1; c++) {
+                  const a = items[r * cols + c];
+                  const b = items[r * cols + c + 1];
+                  ctx.strokeStyle = r === 0
+                    ? `rgba(230, 0, 0, ${(0.2 + currentProcessDrop * 0.45).toFixed(3)})`
+                    : `rgba(5, 7, 14, ${(0.1 + currentProcessDrop * 0.16).toFixed(3)})`;
+                  ctx.lineWidth = r === 0 ? 1.5 : 1;
+                  ctx.beginPath();
+                  ctx.moveTo(a.x, a.y);
+                  ctx.lineTo(b.x, b.y);
+                  ctx.stroke();
+                }
+              }
+
+              const t = (clock * 0.65) % 1;
+              const px = canvasW * 0.12 + t * (canvasW * 0.76);
+              const py = 42 + Math.sin(t * Math.PI) * 55;
+              ctx.fillStyle = "#E60000";
+              ctx.beginPath();
+              ctx.arc(px, py, 3, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            for (let i = 0; i < items.length; i++) {
+              const it = items[i];
+              if (it.isTag) {
+                const pillW = 68;
+                const pillH = 22;
+                const rx = it.x - pillW / 2;
+                const ry = it.y - pillH / 2;
+
+                ctx.fillStyle = "#ffffff";
+                ctx.strokeStyle = currentProcessDrop > 0.6 ? "rgba(230, 0, 0, 0.55)" : "rgba(5, 7, 14, 0.16)";
+                ctx.lineWidth = 1;
+
+                ctx.beginPath();
+                ctx.roundRect(rx, ry, pillW, pillH, 6);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.font = "700 9px ui-monospace, SFMono-Regular, Menlo, monospace";
+                ctx.fillStyle = "#05070E";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillText(it.label, it.x, it.y + 0.5);
+              } else {
+                ctx.fillStyle = currentProcessDrop > 0.55 ? "#E60000" : "rgba(5, 7, 14, 0.35)";
+                ctx.beginPath();
+                ctx.arc(it.x, it.y, 3.2, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+          }
+
+          window.requestAnimationFrame(drawDropFrame);
+        };
+
+        window.requestAnimationFrame(drawDropFrame);
+      }
+
+      const updateScrollEffects = () => {
+        const vh = window.innerHeight || 800;
+
+        if (organizeWrapper) {
+          const oRect = organizeWrapper.getBoundingClientRect();
+          if (forcedOrderState === true) {
+            targetOrder = 1;
+          } else if (forcedOrderState === false) {
+            targetOrder = 0;
+          } else {
+            const rawO = (vh * 0.95 - oRect.top) / (vh * 0.65);
+            targetOrder = Math.min(1, Math.max(0.15, rawO));
+          }
+
+          if (organizeStatus) {
+            if (targetOrder >= 0.85) {
+              organizeStatus.textContent = "SISTEMA ALINEADO Y CONECTADO";
+            } else if (targetOrder <= 0.15) {
+              organizeStatus.textContent = "SEÑALES DISPERSAS";
+            } else {
+              organizeStatus.textContent = `ORDENANDO PIEZAS (${Math.round(targetOrder * 100)}%)`;
+            }
+          }
+        }
+
+        if (analyzeWrapper) {
+          const aRect = analyzeWrapper.getBoundingClientRect();
+          if (forcedAnalyzeState === true) {
+            targetAnalyze = 1;
+          } else if (forcedAnalyzeState === false) {
+            targetAnalyze = 0;
+          } else {
+            const rawA = (vh * 0.95 - aRect.top) / (vh * 0.65);
+            targetAnalyze = Math.min(1, Math.max(0.15, rawA));
+          }
+
+          if (analyzeStatus) {
+            if (targetAnalyze >= 0.85) {
+              analyzeStatus.textContent = "DIAGNÓSTICO LISTO · CUELLOS DETECTADOS";
+            } else if (targetAnalyze <= 0.15) {
+              analyzeStatus.textContent = "DATOS SIN FILTRAR";
+            } else {
+              analyzeStatus.textContent = `ESCANEANDO MÉTRICAS (${Math.round(targetAnalyze * 100)}%)`;
+            }
+          }
+        }
+
+        if (presentWrapper) {
+          const pRect = presentWrapper.getBoundingClientRect();
+          if (forcedPresentState === true) {
+            targetPresent = 1;
+          } else if (forcedPresentState === false) {
+            targetPresent = 0;
+          } else {
+            const rawP = (vh * 0.95 - pRect.top) / (vh * 0.65);
+            targetPresent = Math.min(1, Math.max(0.15, rawP));
+          }
+
+          if (presentStatus) {
+            if (targetPresent >= 0.85) {
+              presentStatus.textContent = "PLAN LISTO PARA EJECUTAR";
+            } else if (targetPresent <= 0.15) {
+              presentStatus.textContent = "BORRADOR INICIAL";
+            } else {
+              presentStatus.textContent = `CONSOLIDANDO RUTA (${Math.round(targetPresent * 100)}%)`;
+            }
+          }
+        }
+
+        if (track) {
+          const rect = track.getBoundingClientRect();
+          const totalDist = Math.max(1, rect.height - vh * 0.25);
+          const rawProgress = (vh * 0.85 - rect.top) / totalDist;
+          const baseProgress = Math.min(1, Math.max(0, rawProgress));
+
+          const whiteFactor = Math.min(1, Math.max(0, (baseProgress - 0.32) / 0.55));
+          const textBlend = Math.min(1, Math.max(0, (whiteFactor - 0.12) / 0.55));
+          const noisePeak = Math.sin(Math.min(1, baseProgress / 0.85) * Math.PI);
+          const fadeOutNoise = 1 - Math.min(1, Math.max(0, (textBlend - 0.55) / 0.45));
+          const noiseOpacity = Math.max(0, noisePeak * fadeOutNoise * 0.52);
+          const stillInTransitionBand = rect.top < vh * 0.65 && rect.bottom > vh * 0.12;
+
+          if (whiteWash) whiteWash.style.opacity = whiteFactor.toFixed(3);
+          if (tvNoise) tvNoise.style.opacity = stillInTransitionBand ? noiseOpacity.toFixed(3) : "0";
+          if (instantHeader) instantHeader.style.opacity = stillInTransitionBand ? textBlend.toFixed(3) : "0";
+        }
+
+        if (storyTrack) {
+          const sRect = storyTrack.getBoundingClientRect();
+          const scrollSpan = Math.max(1, sRect.height - vh);
+          const revealProgress = Math.min(1, Math.max(0, -sRect.top / scrollSpan));
+          const totalLines = highlightLines.length || 1;
+          const highlightProgress = Math.min(1, Math.max(0, (revealProgress - 0.08) / 0.78));
+          const activeLineFloat = highlightProgress * totalLines;
+
+          highlightLines.forEach((lineEl, idx) => {
+            if (idx + 0.35 < activeLineFloat) {
+              lineEl.style.color = "#ffffff";
+            } else if (idx - 0.35 < activeLineFloat) {
+              lineEl.style.color = "rgba(255, 255, 255, 0.72)";
+            } else {
+              lineEl.style.color = "rgba(255, 255, 255, 0.28)";
+            }
+          });
+        }
+
+        if (cardsTrack) {
+          const cRect = cardsTrack.getBoundingClientRect();
+          const cSpan = Math.max(1, cRect.height - vh * 0.45);
+          const cProgress = Math.min(1, Math.max(0, (vh * 0.75 - cRect.top) / cSpan));
+
+          risingCards.forEach((card) => {
+            const startOffset = Number(card.getAttribute("data-start-offset") || 48);
+            const delay = Number(card.getAttribute("data-card-delay") || 0);
+            const localP = Math.min(1, Math.max(0, (cProgress - delay) / 0.65));
+            const eased = 1 - Math.pow(1 - localP, 2.4);
+            const currentY = startOffset * (1 - eased);
+            card.style.transform = `translate3d(0, ${currentY.toFixed(1)}px, 0)`;
+          });
+        }
+
+        if (wipeTrack) {
+          const wRect = wipeTrack.getBoundingClientRect();
+          const wSpan = Math.max(1, vh * 0.78);
+          const wProgress = Math.min(1, Math.max(0, (vh * 0.85 - wRect.top) / wSpan));
+
+          wipeCols.forEach((col, idx) => {
+            const stagger = idx * 0.11;
+            const p = Math.min(1, Math.max(0, (wProgress - stagger) / 0.52));
+            const yPct = (1 - p) * 100;
+            col.style.transform = `translate3d(0, ${yPct.toFixed(1)}%, 0)`;
+          });
+
+          if (redGlow) {
+            const glowIn = Math.min(1, Math.max(0, (wProgress - 0.06) / 0.35));
+            const glowOut = 1 - Math.min(1, Math.max(0, (wProgress - 0.75) / 0.25));
+            redGlow.style.opacity = Math.max(0, glowIn * glowOut).toFixed(3);
+          }
+        }
+
+        if (processStage) {
+          const pRect = processStage.getBoundingClientRect();
+          const entrySpan = Math.max(1, vh * 0.85);
+          const stageProgress = Math.min(1, Math.max(0, (vh * 0.98 - pRect.top) / entrySpan));
+          targetProcessDrop = Math.max(0.15, stageProgress);
+
+          if (dropStage) {
+            const dEased = 1 - Math.pow(1 - stageProgress, 2.2);
+            const dY = -48 * (1 - dEased);
+            dropStage.style.transform = `translate3d(0, ${dY.toFixed(1)}px, 0)`;
+            dropStage.style.opacity = (0.25 + 0.75 * dEased).toFixed(3);
+          }
+
+          if (topRedLight) {
+            const lightIn = Math.min(1, Math.max(0, stageProgress / 0.45));
+            const lightFade = 1 - Math.min(1, Math.max(0, (stageProgress - 0.65) / 0.35));
+            topRedLight.style.opacity = Math.max(0, lightIn * lightFade).toFixed(3);
+          }
+
+          if (dropStatus) {
+            if (targetProcessDrop >= 0.82) {
+              dropStatus.textContent = "PROCESO ORDENADO Y ALINEADO";
+            } else if (targetProcessDrop <= 0.2) {
+              dropStatus.textContent = "LUZ ROJA ACTIVA · BAJANDO";
+            } else {
+              dropStatus.textContent = `DESPLEGANDO RUTA (${Math.round(targetProcessDrop * 100)}%)`;
+            }
+          }
+
+          if (processHeader) {
+            const hP = Math.min(1, Math.max(0, (stageProgress - 0.18) / 0.55));
+            const hEased = 1 - Math.pow(1 - hP, 2.2);
+            const hY = -24 * (1 - hEased);
+            processHeader.style.transform = `translate3d(0, ${hY.toFixed(1)}px, 0)`;
+            processHeader.style.opacity = (0.35 + 0.65 * hEased).toFixed(3);
+          }
+
+          processStepCards.forEach((stepEl, idx) => {
+            const fromX = Number(stepEl.getAttribute("data-step-from-x") || 0);
+            const stagger = idx * 0.08;
+            const localP = Math.min(1, Math.max(0, (stageProgress - 0.3 - stagger) / 0.58));
+            const eased = 1 - Math.pow(1 - localP, 2.4);
+
+            const curX = fromX * (1 - eased);
+            const curY = 24 * (1 - eased);
+            const curOpacity = 0.25 + 0.75 * eased;
+
+            stepEl.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0)`;
+            stepEl.style.opacity = curOpacity.toFixed(3);
+          });
+        }
+      };
+
+      window.addEventListener("scroll", updateScrollEffects, { passive: true });
+      document.addEventListener("astro:page-load", updateScrollEffects);
+      updateScrollEffects();
+    };
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bootComoTrabajamos, { once: true });
+    } else {
+      bootComoTrabajamos();
+    }
+    document.addEventListener("astro:page-load", bootComoTrabajamos);
+  })();
+</script>
+
+<style>
+  .tv-noise-layer {
+    mix-blend-mode: overlay;
+    transform: scale(1.12);
+    animation: tvStaticJitter 0.16s steps(2) infinite;
+    will-change: transform, opacity;
+  }
+
+  .cta-orbit-btn {
+    position: relative;
+    padding: 2px;
+    background-color: #e60000;
+    overflow: hidden;
+    transition: background-color 0.25s ease, transform 0.12s ease;
+  }
+
+  .cta-orbit-btn::before {
+    content: "";
+    position: absolute;
+    width: 240%;
+    height: 240%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(0deg);
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg 230deg,
+      rgba(230, 0, 0, 0.65) 275deg,
+      rgba(255, 50, 50, 1) 315deg,
+      rgba(255, 200, 200, 1) 340deg,
+      rgba(255, 40, 40, 0.95) 360deg
+    );
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .cta-orbit-inner {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background-color: #e60000;
+    color: #ffffff;
+    transition: background-color 0.28s ease, color 0.28s ease;
+  }
+
+  .cta-orbit-btn:hover {
+    background-color: #05070e;
+  }
+
+  .cta-orbit-btn:hover::before {
+    opacity: 1;
+    animation: neonOrbitSpin 1.1s linear infinite;
+  }
+
+  .cta-orbit-btn:hover .cta-orbit-inner {
+    background-color: #05070e;
+    color: #ffffff;
+  }
+
+  .cta-orbit-btn:active {
+    background-color: #05070e;
+    transform: scale(0.98);
+  }
+
+  .cta-orbit-btn:active::before {
+    opacity: 1;
+    animation: neonOrbitSpin 0.75s linear infinite;
+  }
+
+  @keyframes neonOrbitSpin {
+    0% {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+    100% {
+      transform: translate(-50%, -50%) rotate(360deg);
+    }
+  }
+
+  [data-rising-card],
+  [data-white-wipe-col],
+  [data-process-drop-stage],
+  [data-process-header],
+  [data-process-step-card] {
+    will-change: transform, opacity;
+  }
+
+  @keyframes tvStaticJitter {
+    0% {
+      transform: translate3d(-1.5%, -1%, 0) scale(1.14);
+    }
+    50% {
+      transform: translate3d(1.5%, 1%, 0) scale(1.14);
+    }
+    100% {
+      transform: translate3d(-1%, 1.5%, 0) scale(1.14);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tv-noise-layer,
+    .cta-orbit-btn:hover::before,
+    .cta-orbit-btn:active::before {
+      animation: none;
+      opacity: 0 !important;
+    }
+  }
+</style>
+```[cite: 12, 15]
+
+¿Probamos esto en tu vista y vemos qué tal se siente el botón con ese efecto?

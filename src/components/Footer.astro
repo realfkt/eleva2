@@ -1,0 +1,83 @@
+---
+const currentYear = new Date().getFullYear();
+
+const navLinks = [
+  { label: "Cómo Trabajamos", href: "#como-trabajamos" },
+  { label: "Resultados", href: "#resultados" },
+  { label: "Servicios", href: "#diagnostico" },
+  { label: "El Proceso", href: "#como-trabajamos" },
+];
+---
+
+<footer
+  id="footer"
+  class="relative z-20 bg-[#05070E] text-white border-t border-white/10"
+>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14 border-b border-white/10">
+      <!-- Marca y propuesta -->
+      <div class="md:col-span-6">
+        <a
+          href="#"
+          class="inline-flex items-center gap-2 text-2xl font-black tracking-tight uppercase text-white mb-4"
+        >
+          <span>ELEVA</span>
+          <span class="text-[#E60000]">2</span>
+        </a>
+
+        <p class="text-sm text-white/75 leading-relaxed max-w-md mb-6">
+          Ayuda en la transformación y la visión: ordenamos estrategia, marketing digital,
+          automatización con IA y flujos conectados para pasar del ruido a claridad total.
+        </p>
+
+        <a
+          href="#diagnostico"
+          class="inline-flex items-center justify-center rounded-full bg-[#ff5a5f] hover:bg-[#E60000] text-white text-[11px] font-bold uppercase tracking-[0.14em] px-6 py-3 transition-colors"
+        >
+          AGENDAR DIAGNÓSTICO
+        </a>
+      </div>
+
+      <!-- Enlaces de sección -->
+      <div class="md:col-span-3">
+        <p class="text-[11px] font-mono uppercase tracking-[0.2em] text-white/45 mb-4">
+          RECORRIDO
+        </p>
+        <ul class="space-y-2.5 text-sm">
+          {navLinks.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="text-white/75 hover:text-white transition-colors"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Ubicación y contacto -->
+      <div class="md:col-span-3">
+        <p class="text-[11px] font-mono uppercase tracking-[0.2em] text-white/45 mb-4">
+          OPERACIÓN
+        </p>
+        <div class="space-y-2.5 text-sm text-white/75">
+          <p class="font-semibold text-white">Eleva2</p>
+          <p class="text-xs text-white/60">Carrasco Stuardo Consultorías SpA</p>
+          <p class="text-xs text-white/60">Santiago, Chile</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Base legal -->
+    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
+      <p>
+        © {currentYear} Eleva2 · Carrasco Stuardo Consultorías SpA. Todos los derechos reservados.
+      </p>
+      <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-white/40">
+        CLARIDAD · ESTRATEGIA · IA
+      </p>
+    </div>
+  </div>
+</footer>
