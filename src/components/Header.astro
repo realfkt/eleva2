@@ -5,13 +5,19 @@ const navLinks = [
   { label: "Proceso", href: "#proceso" },
   { label: "Inversión", href: "#inversion" },
 ];
+
+const whatsappNumber = "56927319037";
+const whatsappMessage = encodeURIComponent(
+  "Hola, quiero agendar un diagnóstico inicial (30-60 min) para resolver inquietudes de mi negocio y revisar qué conviene ordenar primero."
+);
+const whatsappHref = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 ---
 
 <header id="site-header" class="fixed top-0 inset-x-0 z-50">
   <div class="bg-[#E60000] text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-8 flex items-center justify-between text-[11px] sm:text-xs font-mono tracking-wide">
-      <p class="truncate">DIAGNÓSTICO INICIAL 30-60 MIN · CUPOS LIMITADOS ESTE MES</p>
-      <a href="https://wa.me/56900000000" target="_blank" rel="noopener noreferrer" class="font-bold hover:underline shrink-0 ml-4">+56 9 0000 0000</a>
+      <p class="truncate">CONVERSEMOS · RESOLVAMOS TUS INQUIETUDES EN 30-60 MIN</p>
+      <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="font-bold hover:underline shrink-0 ml-4">+56 9 2731 9037</a>
     </div>
   </div>
 
@@ -31,7 +37,9 @@ const navLinks = [
 
       <div class="flex items-center gap-3">
         <a
-          href="#diagnostico"
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
           class="btn-chamfer cta-orbit-btn inline-flex items-center justify-center text-xs sm:text-sm font-semibold"
         >
           <span class="btn-chamfer cta-orbit-inner px-4 sm:px-5 py-2.5">

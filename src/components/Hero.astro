@@ -154,7 +154,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
       </div>
     </div>
 
-    <!-- Copy dinámico de la esfera seleccionada en el mismo bloque del Hero -->
+    <!-- Copy dinámico de la esfera / slider automático en el mismo bloque del Hero -->
     <div
       data-hero-node-panel
       style="display: none;"
@@ -164,15 +164,25 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
         data-hero-node-card
         class="w-full max-w-2xl transition-all duration-300"
       >
-        <p class="text-base sm:text-xl text-white/90 font-medium mb-4">
-          <span data-node-lead>Especialidad activa en</span>
-          <span
-            data-node-badge
-            class="inline-block bg-[#E60000] text-white font-semibold px-3 py-0.5 -rotate-1 ml-1"
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <p class="text-base sm:text-xl text-white/90 font-medium">
+            <span data-node-lead>Especialidad activa en</span>
+            <span
+              data-node-badge
+              class="inline-block bg-[#E60000] text-white font-semibold px-3 py-0.5 -rotate-1 ml-1"
+            >
+              ANALYTICS
+            </span>
+          </p>
+
+          <button
+            type="button"
+            data-slider-toggle-auto
+            class="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded border border-white/20 bg-white/5 hover:bg-white/15 text-white/80 transition-colors cursor-pointer"
           >
-            ANALYTICS
-          </span>
-        </p>
+            Slider: ON
+          </button>
+        </div>
 
         <h2
           data-node-title
@@ -197,6 +207,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
         <div class="flex flex-wrap items-center gap-4 sm:gap-5">
           <a
             href="#diagnostico"
+            data-node-cta
             class="btn-chamfer cta-orbit-btn inline-flex items-center justify-center text-xs sm:text-sm font-semibold"
           >
             <span class="btn-chamfer cta-orbit-inner px-7 py-3.5">
@@ -227,6 +238,9 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
 
 <script is:inline>
   (() => {
+    const SLIDER_INTERVAL_MS = 4500;
+    const SPHERE_LABEL_INTERVAL_MS = 3200;
+
     const NODE_CONTENT = {
       "analytics": {
         lead: "Medición y lectura en",
@@ -238,6 +252,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
           "• Trazabilidad real entre campañas, visitas y cierre comercial",
           "• Lectura clara sin dashboards llenos de métricas vanidosas",
         ],
+        sphereVariants: ["ANALYTICS", "GA4 & TAGS", "MÉTRICAS"],
       },
       "tiendas-online": {
         lead: "Estrategia y ejecución en",
@@ -249,6 +264,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
           "• Pasarelas de pago, logística y recuperación de carrito conectadas",
           "• Estructura pensada para aumentar conversión y ticket promedio",
         ],
+        sphereVariants: ["TIENDAS ONLINE", "ECOMMERCE", "CHECKOUT"],
       },
       "sitios-web": {
         lead: "Arquitectura y conversión en",
@@ -260,6 +276,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
           "• Formularios y captura directa hacia tu flujo comercial",
           "• Base técnica lista para SEO, pauta y medición",
         ],
+        sphereVariants: ["SITIOS WEB", "LANDINGS", "VELOCIDAD"],
       },
       "redes-sociales": {
         lead: "Contenido y demanda en",
@@ -271,6 +288,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
           "• Piezas pensadas para retener, educar y activar respuestas",
           "• Conexión directa hacia tu web, tienda o WhatsApp",
         ],
+        sphereVariants: ["REDES SOCIALES", "CONTENIDO", "COMUNIDAD"],
       },
       "transformacion-digital": {
         lead: "Orden operativo y digital en",
@@ -282,6 +300,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
           "• Integración de canales, datos y automatizaciones clave",
           "• Avance por etapas sin detener la operación diaria",
         ],
+        sphereVariants: ["TRANSFORMACIÓN DIGITAL", "ORDEN REAL", "OPERACIÓN"],
       },
       "google-ads": {
         lead: "Captación de demanda en",
@@ -293,6 +312,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
           "• Control de términos de búsqueda y páginas de destino",
           "• Optimización guiada por leads y ventas efectivas",
         ],
+        sphereVariants: ["GOOGLE ADS", "SEARCH & PMAX", "INTENCIÓN"],
       },
       "business": {
         lead: "Criterio comercial en",
@@ -304,6 +324,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
           "• Priorización según capacidad del negocio y margen",
           "• Decisiones conectadas con metas comerciales concretas",
         ],
+        sphereVariants: ["BUSINESS", "ESTRATEGIA", "PRIORIDAD"],
       },
       "crm": {
         lead: "Seguimiento comercial en",
@@ -315,6 +336,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
           "• Registro ordenado de prospectos y próximas acciones",
           "• Visibilidad clara del pipeline para tomar decisiones",
         ],
+        sphereVariants: ["CRM", "PIPELINE", "SEGUIMIENTO"],
       },
       "pasarelas": {
         lead: "Cobro y checkout en",
@@ -326,6 +348,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
           "• Reducción de abandonos en el paso final de compra",
           "• Estados de orden claros para despacho y gestión",
         ],
+        sphereVariants: ["PASARELAS DE PAGO", "COBRO ÁGIL", "SIN FRICCIÓN"],
       },
       "agentes-ia": {
         lead: "Ejecución asistida con",
@@ -337,6 +360,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
           "• Conexión con información y flujos de trabajo reales",
           "• Control y supervisión en decisiones sensibles",
         ],
+        sphereVariants: ["AGENTES DE IA", "COPILOTOS", "ATENCIÓN 24/7"],
       },
       "microsaas": {
         lead: "Productos a medida en",
@@ -348,6 +372,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
           "• Lanzamiento ágil con flujos automatizados",
           "• Evolución guiada por uso real de usuarios",
         ],
+        sphereVariants: ["MICROSAAS", "APPS A MEDIDA", "VALIDACIÓN"],
       },
       "ventas-roi": {
         lead: "Resultado y retorno en",
@@ -359,6 +384,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
           "• Reasignación de recursos hacia lo que sí rinde",
           "• Crecimiento ordenado sin quemar presupuesto",
         ],
+        sphereVariants: ["VENTAS & ROI", "RETORNO REAL", "CONVERSIÓN"],
       },
       "meta-ads": {
         lead: "Pauta y creatividad en",
@@ -370,6 +396,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
           "• Pruebas ordenadas de piezas, formatos y segmentación",
           "• Seguimiento y remarketing para acompañar la decisión",
         ],
+        sphereVariants: ["META ADS", "IG & FB ADS", "CREATIVIDAD"],
       },
       "seo-aeo": {
         lead: "Posicionamiento orgánico en",
@@ -381,6 +408,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
           "• Cobertura de búsquedas e intenciones clave de tu rubro",
           "• Autoridad sostenida sin depender solo de pauta",
         ],
+        sphereVariants: ["SEO & AEO", "RESPUESTAS IA", "BÚSQUEDA ORGÁNICA"],
       },
       "email-mkt": {
         lead: "Relación y recurrencia en",
@@ -392,6 +420,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
           "• Mensajes directos con un objetivo claro por envío",
           "• Medición de apertura, clics y respuesta real",
         ],
+        sphereVariants: ["EMAIL MARKETING", "SECUENCIAS", "RECOMPRA"],
       },
       "prompts-ia": {
         lead: "Estandarización en",
@@ -403,6 +432,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
           "• Menos retrabajo y mayor consistencia en el equipo",
           "• Resultados listos para editar, publicar o ejecutar",
         ],
+        sphereVariants: ["PROMPTS IA", "ESTÁNDARES", "SISTEMAS PROMPT"],
       },
       "llm-routing": {
         lead: "Orquestación de modelos en",
@@ -414,6 +444,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
           "• Respaldos ante límites o caídas de algún proveedor",
           "• Arquitectura flexible adaptable a distintos flujos",
         ],
+        sphereVariants: ["LLM ROUTING", "MULTI-MODELO", "FALLBACK IA"],
       },
       "workflows-ia": {
         lead: "Automatización operativa en",
@@ -425,6 +456,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
           "• Menos errores humanos y mayor velocidad de respuesta",
           "• Flujos claros, mantenibles y escalables",
         ],
+        sphereVariants: ["WORKFLOWS IA", "AUTOMATIZACIÓN", "N8N & APIs"],
       },
       "video-ia": {
         lead: "Producción visual en",
@@ -436,6 +468,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
           "• Cuidado visual para mantener identidad de marca",
           "• Listo para integrarse con edición y sonido",
         ],
+        sphereVariants: ["VIDEO IA", "ESCENAS IA", "VISUALES"],
       },
       "reels-ads": {
         lead: "Formato corto en",
@@ -447,6 +480,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
           "• Ritmo y formato pensado para Reels, Shorts y pauta",
           "• Variaciones prácticas para probar en campaña",
         ],
+        sphereVariants: ["REELS & ADS VIDEO", "SHORT VIDEO", "GANCHOS VISUALES"],
       },
       "edicion-video": {
         lead: "Montaje y acabado en",
@@ -458,6 +492,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
           "• Subtítulos, balance de color y limpieza visual",
           "• Exportación lista según plataforma o campaña",
         ],
+        sphereVariants: ["EDICIÓN VIDEO", "MONTAJE", "RITMO & COLOR"],
       },
       "audio-ia": {
         lead: "Exploración sonora en",
@@ -469,6 +504,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
           "• Apoyo en locuciones, ambientes y texturas",
           "• Integración fluida con video, web y campañas",
         ],
+        sphereVariants: ["AUDIO IA", "SONIDO IA", "IDENTIDAD AUDIO"],
       },
       "stems-master": {
         lead: "Pistas y acabado en",
@@ -480,6 +516,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
           "• Equilibrio de frecuencias, dinámica y presencia",
           "• Acabado sólido para difusión y reproducción",
         ],
+        sphereVariants: ["STEMS & MASTER", "SEPARACIÓN", "MASTERING"],
       },
       "jingles-voz": {
         lead: "Identidad auditiva en",
@@ -491,8 +528,11 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
           "• Locuciones claras adaptadas al tono de tu marca",
           "• Sincronía con piezas de video y comunicación",
         ],
+        sphereVariants: ["JINGLES & VOZ IA", "JINGLES", "LOCUCIÓN IA"],
       },
     };
+
+    const SLIDER_ORDER = Object.keys(NODE_CONTENT);
 
     const initHeroNeuralNet = () => {
       const canvas = document.getElementById("heroNeuralCanvas");
@@ -505,6 +545,8 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
       const nodeTitle = document.querySelector("[data-node-title]");
       const nodeCopy = document.querySelector("[data-node-copy]");
       const nodeBullets = document.querySelector("[data-node-bullets]");
+      const toggleAutoBtn = document.querySelector("[data-slider-toggle-auto]");
+      const ctaLink = document.querySelector("[data-node-cta]");
       const toggleFullBtn = document.querySelector("[data-node-toggle-fullscreen]");
       const closeBtn = document.querySelector("[data-node-close]");
 
@@ -601,10 +643,21 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
       let pointerX = -9999;
       let pointerY = -9999;
       let selectedNodeId = null;
+      let lastHoveredId = null;
       let isFullscreenPanel = false;
+
+      let autoSliderEnabled = !prefersReduced;
+      let sliderIndex = 0;
+      let sliderPanelOpen = false;
+      let lastSliderTick = performance.now();
 
       const nodes = [];
       const edges = [];
+
+      const updateAutoToggleLabel = () => {
+        if (!toggleAutoBtn) return;
+        toggleAutoBtn.textContent = autoSliderEnabled ? "Slider: ON" : "Slider: PAUSA";
+      };
 
       const applyFullscreenStyle = () => {
         if (!nodeCard) return;
@@ -643,6 +696,9 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
         const info = NODE_CONTENT[nodeId];
         if (!info || !defaultView || !nodePanel) return;
 
+        const idx = SLIDER_ORDER.indexOf(nodeId);
+        if (idx !== -1) sliderIndex = idx;
+
         selectedNodeId = nodeId;
         if (nodeLead) nodeLead.textContent = `${info.lead} `;
         if (nodeBadge) nodeBadge.textContent = info.badge;
@@ -662,11 +718,38 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
 
       const closeNodePanel = () => {
         selectedNodeId = null;
+        lastHoveredId = null;
+        sliderPanelOpen = false;
         isFullscreenPanel = false;
         applyFullscreenStyle();
         if (nodePanel) nodePanel.style.display = "none";
         if (defaultView) defaultView.style.display = "";
       };
+
+      const syncHoverPanel = (hoveredNode) => {
+        if (!hoveredNode) return;
+        lastSliderTick = performance.now();
+        if (hoveredNode.id === lastHoveredId && selectedNodeId === hoveredNode.id) return;
+        lastHoveredId = hoveredNode.id;
+        openNodePanel(hoveredNode.id);
+      };
+
+      if (toggleAutoBtn) {
+        updateAutoToggleLabel();
+        toggleAutoBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          autoSliderEnabled = !autoSliderEnabled;
+          lastSliderTick = performance.now();
+          updateAutoToggleLabel();
+        });
+      }
+
+      if (ctaLink) {
+        ctaLink.addEventListener("click", () => {
+          closeNodePanel();
+        });
+      }
 
       if (closeBtn) {
         closeBtn.addEventListener("click", (e) => {
@@ -792,9 +875,13 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
 
           const angle = idx * 2.15 + 0.4;
           const speed = 0.28 + (idx % 5) * 0.09;
+          const variants = NODE_CONTENT[spec.id]?.sphereVariants || [spec.label];
 
           const node = {
             ...spec,
+            variants,
+            variantIdx: idx % variants.length,
+            activeLabel: variants[idx % variants.length],
             x,
             y,
             vx: Math.cos(angle) * speed,
@@ -805,6 +892,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
             phase: idx * 1.15,
             ringAngle: idx * 0.9,
             highlight: 0,
+            activeMark: 0,
           };
 
           nodes.push(node);
@@ -879,10 +967,10 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
       );
 
       window.addEventListener("click", (e) => {
-        if (!heroEl) return;
         const clickedNode = findNodeAt(e.clientX, e.clientY);
         if (clickedNode) {
-          e.preventDefault();
+          sliderPanelOpen = true;
+          lastSliderTick = performance.now();
           openNodePanel(clickedNode.id);
         }
       });
@@ -976,16 +1064,28 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
         ctx.restore();
       };
 
-      const drawOrbitalMetallicSphere = (node, h, clock) => {
-        const radius = node.r + h * 4;
+      const drawOrbitalMetallicSphere = (node, h, am, clock) => {
+        const radius = node.r + h * 4 + am * 2.5;
         const { x, y } = node;
         const ringR = radius * 1.24;
 
         ctx.save();
 
+        if (am > 0.05) {
+          const pulseR = ringR + 5.5 + Math.sin(clock * 5 + node.phase) * 2.2;
+          ctx.save();
+          ctx.strokeStyle = `rgba(255, 70, 70, ${(am * 0.9).toFixed(3)})`;
+          ctx.lineWidth = 1.6;
+          ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          ctx.arc(x, y, pulseR, clock * 0.85, clock * 0.85 + Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
         const ringAlpha = 0.35 + h * 0.62;
         ctx.strokeStyle = `rgba(230, 0, 0, ${(ringAlpha * 0.75).toFixed(3)})`;
-        ctx.lineWidth = 1.3 + h * 1.1;
+        ctx.lineWidth = 1.3 + h * 1.1 + am * 0.7;
         ctx.beginPath();
         ctx.arc(x, y, ringR, 0, Math.PI * 2);
         ctx.stroke();
@@ -994,7 +1094,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
         const arcSpan = Math.PI * (0.65 + h * 0.45);
         ctx.save();
         ctx.shadowColor = "#ff2e2e";
-        ctx.shadowBlur = 9 + h * 11;
+        ctx.shadowBlur = 9 + h * 11 + am * 8;
         ctx.strokeStyle = `rgba(255, 110, 110, ${(0.55 + h * 0.45).toFixed(3)})`;
         ctx.lineWidth = 2 + h * 1.2;
         ctx.beginPath();
@@ -1078,7 +1178,8 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
           ctx.fill();
         }
 
-        const words = node.label.split(" ");
+        const displayLabel = node.activeLabel || node.label;
+        const words = displayLabel.split(" ");
         const fontSize = Math.max(7, Math.min(8.8, Math.round(radius * 0.28)));
         ctx.font = `800 ${fontSize}px ui-monospace, SFMono-Regular, Menlo, monospace`;
         ctx.textAlign = "center";
@@ -1091,13 +1192,13 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
           ctx.fillText(line1, x + 1, y - fontSize * 0.45 + 1);
           ctx.fillText(line2, x + 1, y + fontSize * 0.58 + 1);
 
-          ctx.fillStyle = h > 0.15 ? "#ffffff" : "rgba(255, 255, 255, 0.92)";
+          ctx.fillStyle = h > 0.15 || am > 0.2 ? "#ffffff" : "rgba(255, 255, 255, 0.92)";
           ctx.fillText(line1, x, y - fontSize * 0.45);
           ctx.fillText(line2, x, y + fontSize * 0.58);
         } else {
-          ctx.fillText(node.label, x + 1, y + 1);
-          ctx.fillStyle = h > 0.15 ? "#ffffff" : "rgba(255, 255, 255, 0.92)";
-          ctx.fillText(node.label, x, y);
+          ctx.fillText(displayLabel, x + 1, y + 1);
+          ctx.fillStyle = h > 0.15 || am > 0.2 ? "#ffffff" : "rgba(255, 255, 255, 0.92)";
+          ctx.fillText(displayLabel, x, y);
         }
 
         ctx.restore();
@@ -1105,7 +1206,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
 
       let clock = 0;
 
-      const render = () => {
+      const render = (now = performance.now()) => {
         if (!prefersReduced) {
           clock += 0.016;
         }
@@ -1122,9 +1223,24 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
           }
         }
 
+        if (hoveredNode) {
+          sliderPanelOpen = true;
+          syncHoverPanel(hoveredNode);
+        } else if (autoSliderEnabled && !prefersReduced && SLIDER_ORDER.length > 0) {
+          if (now - lastSliderTick >= SLIDER_INTERVAL_MS) {
+            lastSliderTick = now;
+            sliderIndex = (sliderIndex + 1) % SLIDER_ORDER.length;
+            if (sliderPanelOpen) {
+              openNodePanel(SLIDER_ORDER[sliderIndex]);
+            }
+          }
+        }
+
+        const activeSliderId = SLIDER_ORDER[sliderIndex] || null;
         const focusNode =
           hoveredNode ||
-          (selectedNodeId ? nodes.find((n) => n.id === selectedNodeId) || null : null);
+          (selectedNodeId ? nodes.find((n) => n.id === selectedNodeId) : null) ||
+          (activeSliderId ? nodes.find((n) => n.id === activeSliderId) : null);
 
         const relatedIds = new Set();
         if (focusNode) {
@@ -1141,10 +1257,24 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
         const maxY = Math.max(minY + 140, viewH * 0.88);
 
         for (const n of nodes) {
+          if (!prefersReduced && n.variants && n.variants.length > 1) {
+            const step = Math.floor((now + n.driftSeed * 900) / SPHERE_LABEL_INTERVAL_MS);
+            const nextIdx = step % n.variants.length;
+            if (nextIdx !== n.variantIdx) {
+              n.variantIdx = nextIdx;
+              n.activeLabel = n.variants[nextIdx];
+            }
+          }
+
+          const isPrimaryActive = focusNode !== null && n.id === focusNode.id;
           const isRelated = relatedIds.has(n.id);
           const isHovered = hoveredNode !== null && hoveredNode.id === n.id;
+
           const targetH = isRelated ? 1 : 0;
+          const targetAm = isPrimaryActive ? 1 : 0;
+
           n.highlight += (targetH - n.highlight) * 0.16;
+          n.activeMark += (targetAm - n.activeMark) * 0.18;
 
           if (!prefersReduced) {
             const turn = Math.sin(clock * 0.55 + n.driftSeed) * 0.008;
@@ -1230,7 +1360,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
         }
 
         for (const n of nodes) {
-          drawOrbitalMetallicSphere(n, n.highlight, clock);
+          drawOrbitalMetallicSphere(n, n.highlight, n.activeMark, clock);
         }
 
         window.requestAnimationFrame(render);
