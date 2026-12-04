@@ -47,7 +47,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
     ))}
   </div>
 
-  <!-- Background de esferas 3D con movimiento libre, colisión y luz de conexión -->
+  <!-- Background de esferas y líneas (siempre detrás del contenido central) -->
   <div
     class="pointer-events-none absolute inset-0 z-[1] overflow-hidden"
     aria-hidden="true"
@@ -61,42 +61,62 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
     ></canvas>
   </div>
 
-  <!-- Velo sutil tras el texto izquierdo para mantener lectura limpia sin tapar las esferas -->
+  <!-- Respaldo radial central suave para que el texto centrado destaque limpio sobre las líneas -->
   <div
-    class="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-[#05070E]/45 via-transparent to-transparent"
+    class="pointer-events-none absolute inset-0 z-[2]"
+    style="background: radial-gradient(ellipse 52% 48% at 50% 50%, rgba(5, 7, 14, 0.78) 0%, rgba(5, 7, 14, 0.34) 68%, rgba(5, 7, 14, 0) 100%);"
     aria-hidden="true"
   ></div>
 
-  <!-- Contenido principal que se difumina progresivamente al bajar -->
+  <!-- Contenido principal centrado en el espacio libre entre ambas agrupaciones de esferas -->
   <div
     data-hero-blur-target
-    class="sticky top-32 sm:top-36 lg:top-40 z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 min-h-[calc(100vh-11rem)] flex items-center transition-[filter] duration-150 will-change-[filter] pointer-events-none"
+    class="sticky top-32 sm:top-36 lg:top-40 z-20 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 min-h-[calc(100vh-11rem)] flex items-center justify-center transition-[filter] duration-150 will-change-[filter] pointer-events-none"
   >
-    <!-- Vista Hero original (Escenas 1 y 2) -->
+    <!-- Vista Hero original (Escenas 1 y 2 con cambio automático de títulos cada 1.5s) -->
     <div
       data-hero-default-view
-      class="w-full max-w-2xl hero-copy-enter pointer-events-auto transition-opacity duration-200"
+      class="w-full max-w-2xl mx-auto text-center hero-copy-enter pointer-events-auto transition-opacity duration-200"
     >
-      <div class="hero-stage-stack relative min-h-[380px] sm:min-h-[420px] flex items-center">
+      <div class="hero-stage-stack relative min-h-[380px] sm:min-h-[420px] flex items-center justify-center">
         <!-- Escena 1 (visible arriba) -->
-        <div data-hero-scene="1" class="hero-scene is-active w-full">
-          <p class="text-base sm:text-xl text-white/90 font-medium mb-4">
-            ¿Demasiadas decisiones de
-            <span class="inline-block bg-[#E60000] text-white font-semibold px-3 py-0.5 -rotate-1 ml-1">
-              marketing e IA a la vez?
-            </span>
-          </p>
+        <div data-hero-scene="1" class="hero-scene is-active w-full flex flex-col items-center text-center">
+          <div class="flex flex-wrap items-center justify-center gap-3 mb-4">
+            <p class="text-base sm:text-xl text-white/90 font-medium">
+              <span data-hero-auto-lead>¿Demasiadas decisiones de</span>
+              <span
+                data-hero-auto-badge
+                class="inline-block bg-[#E60000] text-white font-semibold px-3 py-0.5 -rotate-1 ml-1"
+              >
+                marketing e IA a la vez?
+              </span>
+            </p>
 
-          <h1 class="font-bold tracking-tight leading-[0.94] text-5xl sm:text-6xl lg:text-7xl xl:text-[5rem] uppercase text-white mb-6 drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)]">
+            <button
+              type="button"
+              data-slider-toggle-auto
+              class="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded border border-white/20 bg-white/5 hover:bg-white/15 text-white/80 transition-colors cursor-pointer"
+            >
+              Autorun 1.5s: ON
+            </button>
+          </div>
+
+          <h1
+            data-hero-auto-title
+            class="font-bold tracking-tight leading-[0.94] text-5xl sm:text-6xl lg:text-7xl xl:text-[5rem] uppercase text-white mb-6 drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)]"
+          >
             AHORA ES<br />
             UN PLAN.
           </h1>
 
-          <p class="text-base sm:text-lg text-white/80 leading-relaxed max-w-md mb-8 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+          <p
+            data-hero-auto-copy
+            class="text-base sm:text-lg text-white/80 leading-relaxed max-w-md mx-auto mb-8 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]"
+          >
             Ordenamos tu marketing, automatizamos tus procesos con IA y conectamos cada pieza para que tu empresa avance con claridad y rumbo.
           </p>
 
-          <div class="flex flex-wrap items-center gap-4 sm:gap-5">
+          <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
             <a
               href="#diagnostico"
               class="btn-chamfer cta-orbit-btn inline-flex items-center justify-center text-xs sm:text-sm font-semibold"
@@ -116,7 +136,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
         </div>
 
         <!-- Escena 2 (aparece al hacer scroll) -->
-        <div data-hero-scene="2" class="hero-scene w-full">
+        <div data-hero-scene="2" class="hero-scene w-full flex flex-col items-center text-center">
           <p class="text-base sm:text-xl text-white/90 font-medium mb-4">
             ¿Lidias con
             <span class="inline-block bg-[#E60000] text-white font-semibold px-3 py-0.5 -rotate-1 ml-1">
@@ -129,11 +149,11 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
             SÍ MUEVE.
           </h2>
 
-          <p class="text-base sm:text-lg text-white/80 leading-relaxed max-w-md mb-8 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+          <p class="text-base sm:text-lg text-white/80 leading-relaxed max-w-md mx-auto mb-8 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
             Dejamos de probar herramientas al azar: definimos qué automatizar primero, qué campaña medir y qué paso ejecutar esta semana.
           </p>
 
-          <div class="flex flex-wrap items-center gap-4 sm:gap-5">
+          <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
             <a
               href="#diagnostico"
               class="btn-chamfer cta-orbit-btn inline-flex items-center justify-center text-xs sm:text-sm font-semibold"
@@ -154,17 +174,17 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
       </div>
     </div>
 
-    <!-- Copy dinámico de la esfera / slider automático en el mismo bloque del Hero -->
+    <!-- Copy dinámico de la esfera al interactuar con el mouse (centrado en el espacio central) -->
     <div
       data-hero-node-panel
       style="display: none;"
-      class="w-full pointer-events-auto"
+      class="w-full mx-auto text-center pointer-events-auto"
     >
       <div
         data-hero-node-card
-        class="w-full max-w-2xl transition-all duration-300"
+        class="w-full max-w-2xl mx-auto text-center flex flex-col items-center transition-all duration-300"
       >
-        <div class="flex flex-wrap items-center gap-3 mb-4">
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-4">
           <p class="text-base sm:text-xl text-white/90 font-medium">
             <span data-node-lead>Especialidad activa en</span>
             <span
@@ -180,7 +200,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
             data-slider-toggle-auto
             class="text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded border border-white/20 bg-white/5 hover:bg-white/15 text-white/80 transition-colors cursor-pointer"
           >
-            Slider: ON
+            Autorun 1.5s: ON
           </button>
         </div>
 
@@ -194,17 +214,17 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
 
         <p
           data-node-copy
-          class="text-base sm:text-lg text-white/85 leading-relaxed max-w-xl mb-6 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]"
+          class="text-base sm:text-lg text-white/85 leading-relaxed max-w-xl mx-auto mb-6 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]"
         >
           Ordenamos la medición de tu web, tienda y campañas para saber qué canales traen clientes reales y dónde se pierden ventas.
         </p>
 
         <ul
           data-node-bullets
-          class="space-y-1.5 text-sm sm:text-base text-white/80 mb-8 max-w-xl drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]"
+          class="space-y-1.5 text-sm sm:text-base text-white/80 mb-8 max-w-xl mx-auto text-center drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]"
         ></ul>
 
-        <div class="flex flex-wrap items-center gap-4 sm:gap-5">
+        <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
           <a
             href="#diagnostico"
             data-node-cta
@@ -238,8 +258,41 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
 
 <script is:inline>
   (() => {
-    const SLIDER_INTERVAL_MS = 4500;
-    const SPHERE_LABEL_INTERVAL_MS = 3200;
+    const SLIDER_INTERVAL_MS = 1500;
+    const SPHERE_LABEL_INTERVAL_MS = 1500;
+
+    const HERO_HEADLINES = [
+      {
+        lead: "¿Demasiadas decisiones de",
+        badge: "marketing e IA a la vez?",
+        title: "AHORA ES\nUN PLAN.",
+        copy: "Ordenamos tu marketing, automatizamos tus procesos con IA y conectamos cada pieza para que tu empresa avance con claridad y rumbo.",
+      },
+      {
+        lead: "Medición y lectura en",
+        badge: "ANALYTICS",
+        title: "DATOS QUE\nACLARAN.",
+        copy: "Ordenamos la medición de tu web, tienda y campañas para saber qué canales traen clientes reales y dónde se pierden ventas.",
+      },
+      {
+        lead: "Arquitectura y conversión en",
+        badge: "SITIOS WEB",
+        title: "SITIOS CON\nPROPÓSITO.",
+        copy: "Creamos sitios web rápidos y claros que explican tu propuesta de valor al instante y convierten visitas en prospectos reales.",
+      },
+      {
+        lead: "Automatización operativa en",
+        badge: "WORKFLOWS IA",
+        title: "FLUJOS QUE\nTRABAJAN SOLOS.",
+        copy: "Conectamos formularios, CRM, mensajería e IA en flujos automáticos para mover datos y acciones sin fricción manual.",
+      },
+      {
+        lead: "Captación de demanda en",
+        badge: "GOOGLE & META ADS",
+        title: "CAMPAÑAS\nQUE VENDEN.",
+        copy: "Gestionamos campañas enfocadas en intención real y retorno medible, cuidando presupuesto, mensajes y páginas de destino.",
+      },
+    ];
 
     const NODE_CONTENT = {
       "analytics": {
@@ -545,7 +598,13 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
       const nodeTitle = document.querySelector("[data-node-title]");
       const nodeCopy = document.querySelector("[data-node-copy]");
       const nodeBullets = document.querySelector("[data-node-bullets]");
-      const toggleAutoBtn = document.querySelector("[data-slider-toggle-auto]");
+
+      const autoLeadEl = document.querySelector("[data-hero-auto-lead]");
+      const autoBadgeEl = document.querySelector("[data-hero-auto-badge]");
+      const autoTitleEl = document.querySelector("[data-hero-auto-title]");
+      const autoCopyEl = document.querySelector("[data-hero-auto-copy]");
+
+      const toggleAutoBtns = Array.from(document.querySelectorAll("[data-slider-toggle-auto]"));
       const ctaLink = document.querySelector("[data-node-cta]");
       const toggleFullBtn = document.querySelector("[data-node-toggle-fullscreen]");
       const closeBtn = document.querySelector("[data-node-close]");
@@ -559,81 +618,68 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
       const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       const nodeSpecs = [
-        { id: "sitios-web", label: "SITIOS WEB", rx: 0.06, ry: 0.16, r: 24 },
-        { id: "redes-sociales", label: "REDES SOCIALES", rx: 0.10, ry: 0.80, r: 24 },
-        { id: "transformacion-digital", label: "TRANSFORMACIÓN DIGITAL", rx: 0.18, ry: 0.46, r: 25 },
-        { id: "tiendas-online", label: "TIENDAS ONLINE", rx: 0.26, ry: 0.20, r: 24 },
-        { id: "google-ads", label: "GOOGLE ADS", rx: 0.34, ry: 0.76, r: 24 },
-        { id: "business", label: "BUSINESS", rx: 0.42, ry: 0.38, r: 24 },
-        { id: "analytics", label: "ANALYTICS", rx: 0.50, ry: 0.16, r: 24 },
-        { id: "crm", label: "CRM", rx: 0.52, ry: 0.80, r: 24 },
-        { id: "pasarelas", label: "PASARELAS DE PAGO", rx: 0.61, ry: 0.26, r: 24 },
-        { id: "agentes-ia", label: "AGENTES DE IA", rx: 0.65, ry: 0.56, r: 25 },
-        { id: "microsaas", label: "MICROSAAS", rx: 0.75, ry: 0.18, r: 24 },
-        { id: "ventas-roi", label: "VENTAS & ROI", rx: 0.92, ry: 0.80, r: 25 },
+        // --- GRUPO 1 (Desktop: izquierda / Mobile: arriba) ---
+        { id: "sitios-web", label: "SITIOS WEB", side: "left", mBand: "top", mTx: 0.08, mTy: 0.15, rx: 0.04, ry: 0.14, r: 23 },
+        { id: "meta-ads", label: "META ADS", side: "left", mBand: "top", mTx: 0.34, mTy: 0.65, rx: 0.16, ry: 0.19, r: 22 },
+        { id: "prompts-ia", label: "PROMPTS IA", side: "left", mBand: "top", mTx: 0.64, mTy: 0.20, rx: 0.29, ry: 0.15, r: 22 },
+        { id: "tiendas-online", label: "TIENDAS ONLINE", side: "left", mBand: "top", mTx: 0.90, mTy: 0.70, rx: 0.07, ry: 0.31, r: 23 },
+        { id: "transformacion-digital", label: "TRANSFORMACIÓN DIGITAL", side: "left", mBand: "top", mTx: 0.20, mTy: 0.85, rx: 0.21, ry: 0.36, r: 24 },
+        { id: "email-mkt", label: "EMAIL MARKETING", side: "left", mBand: "top", mTx: 0.48, mTy: 0.10, rx: 0.05, ry: 0.49, r: 22 },
+        { id: "seo-aeo", label: "SEO & AEO", side: "left", mBand: "top", mTx: 0.78, mTy: 0.88, rx: 0.32, ry: 0.44, r: 22 },
+        { id: "redes-sociales", label: "REDES SOCIALES", side: "left", mBand: "top", mTx: 0.14, mTy: 0.45, rx: 0.11, ry: 0.63, r: 23 },
+        { id: "google-ads", label: "GOOGLE ADS", side: "left", mBand: "top", mTx: 0.42, mTy: 0.92, rx: 0.25, ry: 0.67, r: 23 },
+        { id: "business", label: "BUSINESS", side: "left", mBand: "top", mTx: 0.70, mTy: 0.52, rx: 0.06, ry: 0.80, r: 23 },
+        { id: "crm", label: "CRM", side: "left", mBand: "top", mTx: 0.92, mTy: 0.28, rx: 0.19, ry: 0.85, r: 22 },
+        { id: "pasarelas", label: "PASARELAS DE PAGO", side: "left", mBand: "top", mTx: 0.27, mTy: 0.30, rx: 0.32, ry: 0.82, r: 22 },
 
-        { id: "meta-ads", label: "META ADS", rx: 0.14, ry: 0.28, r: 23 },
-        { id: "seo-aeo", label: "SEO & AEO", rx: 0.22, ry: 0.68, r: 23 },
-        { id: "email-mkt", label: "EMAIL MARKETING", rx: 0.30, ry: 0.48, r: 23 },
-        { id: "prompts-ia", label: "PROMPTS IA", rx: 0.38, ry: 0.18, r: 23 },
-        { id: "llm-routing", label: "LLM ROUTING", rx: 0.46, ry: 0.62, r: 24 },
-        { id: "workflows-ia", label: "WORKFLOWS IA", rx: 0.56, ry: 0.46, r: 24 },
-        { id: "video-ia", label: "VIDEO IA", rx: 0.71, ry: 0.42, r: 24 },
-        { id: "reels-ads", label: "REELS & ADS VIDEO", rx: 0.73, ry: 0.74, r: 23 },
-        { id: "edicion-video", label: "EDICIÓN VIDEO", rx: 0.82, ry: 0.56, r: 23 },
-        { id: "audio-ia", label: "AUDIO IA", rx: 0.84, ry: 0.18, r: 24 },
-        { id: "stems-master", label: "STEMS & MASTER", rx: 0.83, ry: 0.82, r: 23 },
-        { id: "jingles-voz", label: "JINGLES & VOZ IA", rx: 0.92, ry: 0.44, r: 23 },
+        // --- GRUPO 2 (Desktop: derecha / Mobile: abajo) ---
+        { id: "analytics", label: "ANALYTICS", side: "right", mBand: "bottom", mTx: 0.10, mTy: 0.25, rx: 0.68, ry: 0.15, r: 22 },
+        { id: "microsaas", label: "MICROSAAS", side: "right", mBand: "bottom", mTx: 0.36, mTy: 0.82, rx: 0.82, ry: 0.14, r: 23 },
+        { id: "llm-routing", label: "LLM ROUTING", side: "right", mBand: "bottom", mTx: 0.62, mTy: 0.18, rx: 0.74, ry: 0.28, r: 22 },
+        { id: "workflows-ia", label: "WORKFLOWS IA", side: "right", mBand: "bottom", mTx: 0.88, mTy: 0.76, rx: 0.92, ry: 0.26, r: 23 },
+        { id: "agentes-ia", label: "AGENTES DE IA", side: "right", mBand: "bottom", mTx: 0.22, mTy: 0.88, rx: 0.68, ry: 0.44, r: 24 },
+        { id: "video-ia", label: "VIDEO IA", side: "right", mBand: "bottom", mTx: 0.50, mTy: 0.14, rx: 0.86, ry: 0.45, r: 23 },
+        { id: "reels-ads", label: "REELS & ADS VIDEO", side: "right", mBand: "bottom", mTx: 0.76, mTy: 0.86, rx: 0.73, ry: 0.62, r: 22 },
+        { id: "edicion-video", label: "EDICIÓN VIDEO", side: "right", mBand: "bottom", mTx: 0.15, mTy: 0.62, rx: 0.93, ry: 0.60, r: 22 },
+        { id: "audio-ia", label: "AUDIO IA", side: "right", mBand: "bottom", mTx: 0.44, mTy: 0.50, rx: 0.84, ry: 0.74, r: 23 },
+        { id: "stems-master", label: "STEMS & MASTER", side: "right", mBand: "bottom", mTx: 0.68, mTy: 0.64, rx: 0.68, ry: 0.82, r: 22 },
+        { id: "jingles-voz", label: "JINGLES & VOZ IA", side: "right", mBand: "bottom", mTx: 0.90, mTy: 0.34, rx: 0.94, ry: 0.80, r: 22 },
+        { id: "ventas-roi", label: "VENTAS & ROI", side: "right", mBand: "bottom", mTx: 0.29, mTy: 0.12, rx: 0.82, ry: 0.89, r: 24 },
       ];
 
       const relationPairs = [
         ["sitios-web", "meta-ads"],
-        ["sitios-web", "seo-aeo"],
+        ["meta-ads", "prompts-ia"],
         ["sitios-web", "tiendas-online"],
-        ["redes-sociales", "meta-ads"],
-        ["redes-sociales", "reels-ads"],
-        ["redes-sociales", "email-mkt"],
-        ["meta-ads", "google-ads"],
-        ["meta-ads", "reels-ads"],
-        ["seo-aeo", "analytics"],
-        ["seo-aeo", "prompts-ia"],
-        ["email-mkt", "crm"],
-        ["email-mkt", "workflows-ia"],
-        ["google-ads", "analytics"],
-        ["google-ads", "ventas-roi"],
-        ["transformacion-digital", "workflows-ia"],
-        ["transformacion-digital", "agentes-ia"],
-        ["transformacion-digital", "microsaas"],
-        ["prompts-ia", "llm-routing"],
-        ["prompts-ia", "video-ia"],
-        ["prompts-ia", "audio-ia"],
-        ["llm-routing", "agentes-ia"],
-        ["llm-routing", "workflows-ia"],
-        ["workflows-ia", "agentes-ia"],
-        ["workflows-ia", "crm"],
-        ["agentes-ia", "microsaas"],
-        ["agentes-ia", "ventas-roi"],
-        ["microsaas", "pasarelas"],
-        ["microsaas", "ventas-roi"],
-        ["video-ia", "reels-ads"],
-        ["video-ia", "edicion-video"],
-        ["video-ia", "audio-ia"],
-        ["reels-ads", "meta-ads"],
-        ["reels-ads", "ventas-roi"],
-        ["edicion-video", "stems-master"],
-        ["edicion-video", "ventas-roi"],
-        ["audio-ia", "stems-master"],
-        ["audio-ia", "jingles-voz"],
-        ["stems-master", "jingles-voz"],
-        ["jingles-voz", "reels-ads"],
-        ["jingles-voz", "ventas-roi"],
-        ["tiendas-online", "pasarelas"],
-        ["tiendas-online", "analytics"],
+        ["meta-ads", "transformacion-digital"],
+        ["tiendas-online", "email-mkt"],
+        ["transformacion-digital", "seo-aeo"],
+        ["email-mkt", "redes-sociales"],
+        ["seo-aeo", "google-ads"],
+        ["redes-sociales", "business"],
+        ["google-ads", "crm"],
         ["business", "crm"],
-        ["business", "analytics"],
-        ["analytics", "ventas-roi"],
-        ["crm", "ventas-roi"],
-        ["pasarelas", "ventas-roi"],
+        ["crm", "pasarelas"],
+        ["prompts-ia", "analytics"],
+        ["transformacion-digital", "llm-routing"],
+        ["seo-aeo", "agentes-ia"],
+        ["google-ads", "reels-ads"],
+        ["pasarelas", "stems-master"],
+        ["redes-sociales", "video-ia"],
+        ["business", "audio-ia"],
+        ["analytics", "llm-routing"],
+        ["analytics", "microsaas"],
+        ["llm-routing", "workflows-ia"],
+        ["microsaas", "workflows-ia"],
+        ["workflows-ia", "agentes-ia"],
+        ["agentes-ia", "video-ia"],
+        ["video-ia", "reels-ads"],
+        ["reels-ads", "edicion-video"],
+        ["edicion-video", "audio-ia"],
+        ["audio-ia", "stems-master"],
+        ["stems-master", "jingles-voz"],
+        ["jingles-voz", "ventas-roi"],
+        ["agentes-ia", "ventas-roi"],
       ];
 
       let width = canvas.clientWidth || window.innerWidth || 1440;
@@ -648,48 +694,68 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
 
       let autoSliderEnabled = !prefersReduced;
       let sliderIndex = 0;
-      let sliderPanelOpen = false;
+      let headlineIndex = 0;
+      let userOpenedPanel = false;
       let lastSliderTick = performance.now();
 
       const nodes = [];
       const edges = [];
 
+      // Franja superior bajada un poco para acercarse más al centro en móvil
+      const getMobileBandRanges = () => {
+        const topMin = Math.max(122, viewH * 0.16);
+        const topMax = Math.max(topMin + 68, viewH * 0.28);
+        const botMin = Math.max(topMax + 215, viewH * 0.74);
+        const botMax = Math.max(botMin + 64, viewH * 0.91);
+        return { topMin, topMax, botMin, botMax };
+      };
+
       const updateAutoToggleLabel = () => {
-        if (!toggleAutoBtn) return;
-        toggleAutoBtn.textContent = autoSliderEnabled ? "Slider: ON" : "Slider: PAUSA";
+        toggleAutoBtns.forEach((btn) => {
+          btn.textContent = autoSliderEnabled ? "Autorun 1.5s: ON" : "Autorun 1.5s: PAUSA";
+        });
       };
 
       const applyFullscreenStyle = () => {
         if (!nodeCard) return;
         if (isFullscreenPanel) {
           nodeCard.classList.remove("max-w-2xl");
-          nodeCard.classList.add("max-w-5xl");
+          nodeCard.classList.add("max-w-4xl");
           if (nodeCopy) nodeCopy.classList.remove("max-w-xl");
-          if (nodeCopy) nodeCopy.classList.add("max-w-3xl");
+          if (nodeCopy) nodeCopy.classList.add("max-w-2xl");
           if (nodeBullets) nodeBullets.classList.remove("max-w-xl");
-          if (nodeBullets) nodeBullets.classList.add("max-w-3xl");
+          if (nodeBullets) nodeBullets.classList.add("max-w-2xl");
           if (toggleFullBtn) toggleFullBtn.textContent = "[ Tamaño normal ]";
         } else {
-          nodeCard.classList.remove("max-w-5xl");
+          nodeCard.classList.remove("max-w-4xl");
           nodeCard.classList.add("max-w-2xl");
-          if (nodeCopy) nodeCopy.classList.remove("max-w-3xl");
+          if (nodeCopy) nodeCopy.classList.remove("max-w-2xl");
           if (nodeCopy) nodeCopy.classList.add("max-w-xl");
-          if (nodeBullets) nodeBullets.classList.remove("max-w-3xl");
+          if (nodeBullets) nodeBullets.classList.remove("max-w-2xl");
           if (nodeBullets) nodeBullets.classList.add("max-w-xl");
           if (toggleFullBtn) toggleFullBtn.textContent = "[ Pantalla completa ]";
         }
       };
 
-      const renderFormattedTitle = (rawTitle) => {
-        if (!nodeTitle) return;
-        nodeTitle.textContent = "";
+      const setMultilineText = (el, rawTitle) => {
+        if (!el) return;
+        el.textContent = "";
         const lines = rawTitle.split("\n");
         lines.forEach((line, i) => {
-          nodeTitle.appendChild(document.createTextNode(line));
+          el.appendChild(document.createTextNode(line));
           if (i < lines.length - 1) {
-            nodeTitle.appendChild(document.createElement("br"));
+            el.appendChild(document.createElement("br"));
           }
         });
+      };
+
+      const applyAutoHeroHeadline = (idx) => {
+        const item = HERO_HEADLINES[idx % HERO_HEADLINES.length];
+        if (!item) return;
+        if (autoLeadEl) autoLeadEl.textContent = `${item.lead} `;
+        if (autoBadgeEl) autoBadgeEl.textContent = item.badge;
+        setMultilineText(autoTitleEl, item.title);
+        if (autoCopyEl) autoCopyEl.textContent = item.copy;
       };
 
       const openNodePanel = (nodeId) => {
@@ -702,7 +768,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
         selectedNodeId = nodeId;
         if (nodeLead) nodeLead.textContent = `${info.lead} `;
         if (nodeBadge) nodeBadge.textContent = info.badge;
-        renderFormattedTitle(info.title);
+        setMultilineText(nodeTitle, info.title);
         if (nodeCopy) nodeCopy.textContent = info.copy;
 
         if (nodeBullets) {
@@ -719,7 +785,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
       const closeNodePanel = () => {
         selectedNodeId = null;
         lastHoveredId = null;
-        sliderPanelOpen = false;
+        userOpenedPanel = false;
         isFullscreenPanel = false;
         applyFullscreenStyle();
         if (nodePanel) nodePanel.style.display = "none";
@@ -728,22 +794,22 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
 
       const syncHoverPanel = (hoveredNode) => {
         if (!hoveredNode) return;
-        lastSliderTick = performance.now();
         if (hoveredNode.id === lastHoveredId && selectedNodeId === hoveredNode.id) return;
         lastHoveredId = hoveredNode.id;
         openNodePanel(hoveredNode.id);
       };
 
-      if (toggleAutoBtn) {
-        updateAutoToggleLabel();
-        toggleAutoBtn.addEventListener("click", (e) => {
+      toggleAutoBtns.forEach((btn) => {
+        btn.addEventListener("click", (e) => {
           e.preventDefault();
           e.stopPropagation();
           autoSliderEnabled = !autoSliderEnabled;
           lastSliderTick = performance.now();
           updateAutoToggleLabel();
         });
-      }
+      });
+      updateAutoToggleLabel();
+      applyAutoHeroHeadline(0);
 
       if (ctaLink) {
         ctaLink.addEventListener("click", () => {
@@ -774,9 +840,50 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
         }
       });
 
-      const getCollisionRadius = (node) => node.r * 1.28 + 3;
+      const getCurrentRadius = (node) => {
+        const am = node.activeMark || 0;
+        const h = node.highlight || 0;
+        return node.r * (1 + am * 1.15 + h * 0.22);
+      };
 
-      const resolveSphereCollisions = (minX, maxX, minY, maxY) => {
+      const getCollisionRadius = (node) => getCurrentRadius(node) * 1.16 + 2;
+
+      const getNodeBounds = (node, minY, maxY) => {
+        if (width < 768) {
+          const { topMin, topMax, botMin, botMax } = getMobileBandRanges();
+          const isTop = node.mBand === "top";
+          return {
+            minX: 12,
+            maxX: Math.max(80, width - 12),
+            minY: isTop ? topMin : botMin,
+            maxY: isTop ? topMax : botMax,
+          };
+        }
+
+        const margin = 14;
+        const centerGap = Math.max(175, width * 0.175);
+        const midX = width * 0.5;
+
+        if (node.side === "left") {
+          return {
+            minX: margin,
+            maxX: Math.max(margin + 140, midX - centerGap),
+            minY,
+            maxY,
+          };
+        }
+
+        return {
+          minX: Math.min(width - margin - 140, midX + centerGap),
+          maxX: width - margin,
+          minY,
+          maxY,
+        };
+      };
+
+      const resolveSphereCollisions = (minY, maxY) => {
+        const isMobile = width < 768;
+
         for (let pass = 0; pass < 2; pass++) {
           for (let i = 0; i < nodes.length; i++) {
             const a = nodes[i];
@@ -784,6 +891,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
 
             for (let j = i + 1; j < nodes.length; j++) {
               const b = nodes[j];
+              if (isMobile && a.mBand !== b.mBand) continue;
               const rb = getCollisionRadius(b);
               const minDist = ra + rb;
 
@@ -802,10 +910,10 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
                 const ny = dy / dist;
                 const overlap = minDist - dist;
 
-                a.x -= nx * overlap * 0.52;
-                a.y -= ny * overlap * 0.52;
-                b.x += nx * overlap * 0.52;
-                b.y += ny * overlap * 0.52;
+                a.x -= nx * overlap * 0.5;
+                a.y -= ny * overlap * 0.5;
+                b.x += nx * overlap * 0.5;
+                b.y += ny * overlap * 0.5;
 
                 const rvx = b.vx - a.vx;
                 const rvy = b.vy - a.vy;
@@ -825,19 +933,20 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
               }
             }
 
-            if (a.x < minX) {
-              a.x = minX;
+            const bounds = getNodeBounds(a, minY, maxY);
+            if (a.x < bounds.minX) {
+              a.x = bounds.minX;
               a.vx = Math.abs(a.vx);
-            } else if (a.x > maxX) {
-              a.x = maxX;
+            } else if (a.x > bounds.maxX) {
+              a.x = bounds.maxX;
               a.vx = -Math.abs(a.vx);
             }
 
-            if (a.y < minY) {
-              a.y = minY;
+            if (a.y < bounds.minY) {
+              a.y = bounds.minY;
               a.vy = Math.abs(a.vy);
-            } else if (a.y > maxY) {
-              a.y = maxY;
+            } else if (a.y > bounds.maxY) {
+              a.y = bounds.maxY;
               a.vy = -Math.abs(a.vy);
             }
           }
@@ -860,21 +969,46 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
         edges.length = 0;
 
         const isMobile = width < 768;
-        const padX = Math.max(42, width * 0.04);
-        const bandTop = Math.max(105, viewH * 0.12);
+        const bandTop = Math.max(108, viewH * 0.12);
         const bandHeight = Math.max(300, viewH * 0.76);
-        const usableW = Math.max(240, width - padX * 2);
+        const { topMin, topMax, botMin, botMax } = getMobileBandRanges();
 
         const nodeMap = new Map();
 
         nodeSpecs.forEach((spec, idx) => {
-          const normX = isMobile ? 0.06 + ((idx % 4) * 0.29) : spec.rx;
-          const x = padX + Math.min(0.96, Math.max(0.02, normX)) * usableW;
-          const y = bandTop + spec.ry * bandHeight;
-          const scaleR = isMobile ? spec.r * 0.72 : spec.r;
+          let x;
+          let y;
+
+          if (isMobile) {
+            const usableW = Math.max(80, width - 24);
+            x = 12 + spec.mTx * usableW;
+            if (spec.mBand === "top") {
+              y = topMin + spec.mTy * Math.max(24, topMax - topMin);
+            } else {
+              y = botMin + spec.mTy * Math.max(24, botMax - botMin);
+            }
+          } else {
+            const isLeft = spec.side === "left";
+            const leftBandStart = 14;
+            const leftBandEnd = width * 0.33;
+            const rightBandStart = width * 0.67;
+            const rightBandEnd = width - 14;
+
+            const tInBand = isLeft
+              ? Math.min(1, Math.max(0, spec.rx / 0.33))
+              : Math.min(1, Math.max(0, (spec.rx - 0.67) / 0.27));
+
+            x = isLeft
+              ? leftBandStart + tInBand * Math.max(60, leftBandEnd - leftBandStart)
+              : rightBandStart + tInBand * Math.max(60, rightBandEnd - rightBandStart);
+
+            y = bandTop + spec.ry * bandHeight;
+          }
+
+          const scaleR = isMobile ? spec.r * 0.62 : spec.r;
 
           const angle = idx * 2.15 + 0.4;
-          const speed = 0.28 + (idx % 5) * 0.09;
+          const speed = 0.28 + (idx % 5) * 0.08;
           const variants = NODE_CONTENT[spec.id]?.sphereVariants || [spec.label];
 
           const node = {
@@ -885,7 +1019,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
             x,
             y,
             vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed * 0.85,
+            vy: Math.sin(angle) * speed * (isMobile ? 0.55 : 0.85),
             driftSeed: idx * 1.73,
             r: scaleR,
             hasSatellite: idx % 3 === 0,
@@ -907,7 +1041,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
             id: idx,
             from: a,
             to: b,
-            bend: ((idx % 3) - 1) * 18,
+            bend: ((idx % 3) - 1) * 16,
             activity: 0,
           });
         });
@@ -933,8 +1067,9 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
         let hit = null;
         let closestDist = Infinity;
         for (const n of nodes) {
+          const hitR = getCurrentRadius(n) * 1.25;
           const d = Math.hypot(lx - n.x, ly - n.y);
-          if (d <= n.r * 1.75 && d < closestDist) {
+          if (d <= hitR && d < closestDist) {
             closestDist = d;
             hit = n;
           }
@@ -969,8 +1104,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
       window.addEventListener("click", (e) => {
         const clickedNode = findNodeAt(e.clientX, e.clientY);
         if (clickedNode) {
-          sliderPanelOpen = true;
-          lastSliderTick = performance.now();
+          userOpenedPanel = true;
           openNodePanel(clickedNode.id);
         }
       });
@@ -1007,20 +1141,21 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
         ctx.save();
         ctx.globalCompositeOperation = "lighter";
 
+        const activeR = getCurrentRadius(activeNode);
         const focusGlow = ctx.createRadialGradient(
           activeNode.x,
           activeNode.y,
-          activeNode.r * 0.3,
+          activeR * 0.35,
           activeNode.x,
           activeNode.y,
-          activeNode.r * 6.5
+          activeR * 5.0
         );
-        focusGlow.addColorStop(0, "rgba(230, 0, 0, 0.24)");
-        focusGlow.addColorStop(0.45, "rgba(180, 0, 0, 0.09)");
+        focusGlow.addColorStop(0, "rgba(226, 232, 240, 0.22)");
+        focusGlow.addColorStop(0.35, "rgba(230, 0, 0, 0.15)");
         focusGlow.addColorStop(1, "rgba(230, 0, 0, 0)");
         ctx.fillStyle = focusGlow;
         ctx.beginPath();
-        ctx.arc(activeNode.x, activeNode.y, activeNode.r * 6.5, 0, Math.PI * 2);
+        ctx.arc(activeNode.x, activeNode.y, activeR * 5.0, 0, Math.PI * 2);
         ctx.fill();
 
         for (const e of edgesList) {
@@ -1030,16 +1165,16 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
           const pulseWave = 0.82 + Math.sin(clock * 3.2 + e.id) * 0.18;
           const strength = e.activity * pulseWave;
 
-          ctx.strokeStyle = `rgba(230, 0, 0, ${(0.11 * strength).toFixed(3)})`;
-          ctx.lineWidth = 28 * strength;
+          ctx.strokeStyle = `rgba(230, 0, 0, ${(0.1 * strength).toFixed(3)})`;
+          ctx.lineWidth = 22 * strength;
           ctx.lineCap = "round";
           ctx.beginPath();
           ctx.moveTo(e.from.x, e.from.y);
           ctx.bezierCurveTo(cx1, cy1, cx2, cy2, e.to.x, e.to.y);
           ctx.stroke();
 
-          ctx.strokeStyle = `rgba(255, 55, 55, ${(0.22 * strength).toFixed(3)})`;
-          ctx.lineWidth = 9 * strength;
+          ctx.strokeStyle = `rgba(255, 70, 70, ${(0.22 * strength).toFixed(3)})`;
+          ctx.lineWidth = 7.5 * strength;
           ctx.beginPath();
           ctx.moveTo(e.from.x, e.from.y);
           ctx.bezierCurveTo(cx1, cy1, cx2, cy2, e.to.x, e.to.y);
@@ -1051,13 +1186,13 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
             otherNode.r * 0.2,
             otherNode.x,
             otherNode.y,
-            otherNode.r * 4.5
+            otherNode.r * 4.0
           );
-          targetGlow.addColorStop(0, `rgba(230, 0, 0, ${(0.18 * strength).toFixed(3)})`);
+          targetGlow.addColorStop(0, `rgba(230, 0, 0, ${(0.16 * strength).toFixed(3)})`);
           targetGlow.addColorStop(1, "rgba(230, 0, 0, 0)");
           ctx.fillStyle = targetGlow;
           ctx.beginPath();
-          ctx.arc(otherNode.x, otherNode.y, otherNode.r * 4.5, 0, Math.PI * 2);
+          ctx.arc(otherNode.x, otherNode.y, otherNode.r * 4.0, 0, Math.PI * 2);
           ctx.fill();
         }
 
@@ -1065,18 +1200,19 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
       };
 
       const drawOrbitalMetallicSphere = (node, h, am, clock) => {
-        const radius = node.r + h * 4 + am * 2.5;
+        const radius = getCurrentRadius(node);
         const { x, y } = node;
-        const ringR = radius * 1.24;
+        const ringR = radius * 1.18;
+        const isMetallicActive = am > 0.25;
 
         ctx.save();
 
         if (am > 0.05) {
-          const pulseR = ringR + 5.5 + Math.sin(clock * 5 + node.phase) * 2.2;
+          const pulseR = ringR + 6 + Math.sin(clock * 5 + node.phase) * 2.5;
           ctx.save();
-          ctx.strokeStyle = `rgba(255, 70, 70, ${(am * 0.9).toFixed(3)})`;
+          ctx.strokeStyle = `rgba(226, 232, 240, ${(am * 0.85).toFixed(3)})`;
           ctx.lineWidth = 1.6;
-          ctx.setLineDash([5, 4]);
+          ctx.setLineDash([6, 4]);
           ctx.beginPath();
           ctx.arc(x, y, pulseR, clock * 0.85, clock * 0.85 + Math.PI * 2);
           ctx.stroke();
@@ -1084,8 +1220,10 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
         }
 
         const ringAlpha = 0.35 + h * 0.62;
-        ctx.strokeStyle = `rgba(230, 0, 0, ${(ringAlpha * 0.75).toFixed(3)})`;
-        ctx.lineWidth = 1.3 + h * 1.1 + am * 0.7;
+        ctx.strokeStyle = isMetallicActive
+          ? `rgba(203, 213, 225, ${(0.65 + am * 0.35).toFixed(3)})`
+          : `rgba(230, 0, 0, ${(ringAlpha * 0.75).toFixed(3)})`;
+        ctx.lineWidth = 1.3 + h * 1.0 + am * 0.9;
         ctx.beginPath();
         ctx.arc(x, y, ringR, 0, Math.PI * 2);
         ctx.stroke();
@@ -1093,30 +1231,41 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
         const arcStart = node.ringAngle + clock * (0.45 + h * 1.1);
         const arcSpan = Math.PI * (0.65 + h * 0.45);
         ctx.save();
-        ctx.shadowColor = "#ff2e2e";
-        ctx.shadowBlur = 9 + h * 11 + am * 8;
-        ctx.strokeStyle = `rgba(255, 110, 110, ${(0.55 + h * 0.45).toFixed(3)})`;
-        ctx.lineWidth = 2 + h * 1.2;
+        ctx.shadowColor = isMetallicActive ? "#e2e8f0" : "#ff2e2e";
+        ctx.shadowBlur = 9 + h * 10 + am * 10;
+        ctx.strokeStyle = isMetallicActive
+          ? `rgba(248, 250, 252, ${(0.75 + am * 0.25).toFixed(3)})`
+          : `rgba(255, 110, 110, ${(0.55 + h * 0.45).toFixed(3)})`;
+        ctx.lineWidth = 2 + h * 1.1 + am * 0.8;
         ctx.beginPath();
         ctx.arc(x, y, ringR, arcStart, arcStart + arcSpan);
         ctx.stroke();
 
         const dotX = x + Math.cos(arcStart + arcSpan * 0.72) * ringR;
         const dotY = y + Math.sin(arcStart + arcSpan * 0.72) * ringR;
-        ctx.fillStyle = "#ffd6d6";
+        ctx.fillStyle = "#ffffff";
         ctx.beginPath();
-        ctx.arc(dotX, dotY, 2.2 + h * 1.4, 0, Math.PI * 2);
+        ctx.arc(dotX, dotY, 2.2 + h * 1.2 + am * 1.4, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
 
         const lx = x - radius * 0.36;
         const ly = y - radius * 0.36;
         const bodyGrad = ctx.createRadialGradient(lx, ly, radius * 0.08, x, y, radius);
-        bodyGrad.addColorStop(0, h > 0.2 ? "#ffd6d6" : "#d98a8a");
-        bodyGrad.addColorStop(0.22, "#7a1418");
-        bodyGrad.addColorStop(0.58, "#230b10");
-        bodyGrad.addColorStop(0.88, "#0b060a");
-        bodyGrad.addColorStop(1, "#05070E");
+
+        if (isMetallicActive) {
+          bodyGrad.addColorStop(0, "#ffffff");
+          bodyGrad.addColorStop(0.2, "#cbd5e1");
+          bodyGrad.addColorStop(0.52, "#64748b");
+          bodyGrad.addColorStop(0.84, "#334155");
+          bodyGrad.addColorStop(1, "#0f172a");
+        } else {
+          bodyGrad.addColorStop(0, h > 0.2 ? "#ffd6d6" : "#d98a8a");
+          bodyGrad.addColorStop(0.22, "#7a1418");
+          bodyGrad.addColorStop(0.58, "#230b10");
+          bodyGrad.addColorStop(0.88, "#0b060a");
+          bodyGrad.addColorStop(1, "#05070E");
+        }
 
         ctx.fillStyle = bodyGrad;
         ctx.beginPath();
@@ -1131,22 +1280,30 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
         const rimHighlight = ctx.createLinearGradient(
           x - radius,
           y - radius,
-          x + radius * 0.6,
-          y + radius * 0.6
+          x + radius * 0.65,
+          y + radius * 0.65
         );
-        rimHighlight.addColorStop(0, `rgba(255, 225, 225, ${(0.28 + h * 0.25).toFixed(3)})`);
-        rimHighlight.addColorStop(0.45, "rgba(230, 0, 0, 0.05)");
-        rimHighlight.addColorStop(1, "rgba(0, 0, 0, 0.55)");
+        if (isMetallicActive) {
+          rimHighlight.addColorStop(0, "rgba(255, 255, 255, 0.55)");
+          rimHighlight.addColorStop(0.45, "rgba(226, 232, 240, 0.14)");
+          rimHighlight.addColorStop(1, "rgba(15, 23, 42, 0.65)");
+        } else {
+          rimHighlight.addColorStop(0, `rgba(255, 225, 225, ${(0.28 + h * 0.25).toFixed(3)})`);
+          rimHighlight.addColorStop(0.45, "rgba(230, 0, 0, 0.05)");
+          rimHighlight.addColorStop(1, "rgba(0, 0, 0, 0.55)");
+        }
         ctx.fillStyle = rimHighlight;
         ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
 
-        ctx.fillStyle = `rgba(255, 240, 240, ${(0.42 + h * 0.35).toFixed(3)})`;
+        ctx.fillStyle = isMetallicActive
+          ? "rgba(255, 255, 255, 0.72)"
+          : `rgba(255, 240, 240, ${(0.42 + h * 0.35).toFixed(3)})`;
         ctx.beginPath();
         ctx.ellipse(
           x - radius * 0.34,
           y - radius * 0.32,
-          radius * 0.22,
-          radius * 0.11,
+          radius * 0.24,
+          radius * 0.12,
           -Math.PI / 4.2,
           0,
           Math.PI * 2
@@ -1155,7 +1312,7 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
         ctx.restore();
 
         if (node.hasSatellite) {
-          const satR = radius * 0.23;
+          const satR = radius * 0.21;
           const satAngle = node.phase + clock * 0.35;
           const satX = x - radius * 0.85 + Math.cos(satAngle) * 3.5;
           const satY = y + radius * 0.88 + Math.sin(satAngle) * 3.5;
@@ -1168,9 +1325,15 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
             satY,
             satR
           );
-          satGrad.addColorStop(0, "#ff9999");
-          satGrad.addColorStop(0.5, "#9e1116");
-          satGrad.addColorStop(1, "#120508");
+          if (isMetallicActive) {
+            satGrad.addColorStop(0, "#f8fafc");
+            satGrad.addColorStop(0.55, "#64748b");
+            satGrad.addColorStop(1, "#0f172a");
+          } else {
+            satGrad.addColorStop(0, "#ff9999");
+            satGrad.addColorStop(0.5, "#9e1116");
+            satGrad.addColorStop(1, "#120508");
+          }
 
           ctx.fillStyle = satGrad;
           ctx.beginPath();
@@ -1180,8 +1343,11 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
 
         const displayLabel = node.activeLabel || node.label;
         const words = displayLabel.split(" ");
-        const fontSize = Math.max(7, Math.min(8.8, Math.round(radius * 0.28)));
-        ctx.font = `800 ${fontSize}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+        const baseFont = Math.max(7.5, Math.min(10, Math.round(radius * 0.3)));
+        const activeBoost = isMetallicActive ? Math.max(3.5, Math.round(radius * 0.14)) : 0;
+        const fontSize = baseFont + activeBoost;
+
+        ctx.font = `900 ${fontSize}px ui-monospace, SFMono-Regular, Menlo, monospace`;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
 
@@ -1189,15 +1355,15 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
         if (words.length > 1) {
           const line1 = words.slice(0, Math.ceil(words.length / 2)).join(" ");
           const line2 = words.slice(Math.ceil(words.length / 2)).join(" ");
-          ctx.fillText(line1, x + 1, y - fontSize * 0.45 + 1);
-          ctx.fillText(line2, x + 1, y + fontSize * 0.58 + 1);
+          ctx.fillText(line1, x + 1, y - fontSize * 0.5 + 1);
+          ctx.fillText(line2, x + 1, y + fontSize * 0.62 + 1);
 
-          ctx.fillStyle = h > 0.15 || am > 0.2 ? "#ffffff" : "rgba(255, 255, 255, 0.92)";
-          ctx.fillText(line1, x, y - fontSize * 0.45);
-          ctx.fillText(line2, x, y + fontSize * 0.58);
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText(line1, x, y - fontSize * 0.5);
+          ctx.fillText(line2, x, y + fontSize * 0.62);
         } else {
           ctx.fillText(displayLabel, x + 1, y + 1);
-          ctx.fillStyle = h > 0.15 || am > 0.2 ? "#ffffff" : "rgba(255, 255, 255, 0.92)";
+          ctx.fillStyle = "#ffffff";
           ctx.fillText(displayLabel, x, y);
         }
 
@@ -1216,21 +1382,23 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
         let hoveredNode = null;
         let closestDist = Infinity;
         for (const n of nodes) {
+          const hitR = getCurrentRadius(n) * 1.15;
           const d = Math.hypot(pointerX - n.x, pointerY - n.y);
-          if (d <= n.r * 1.65 && d < closestDist) {
+          if (d <= hitR && d < closestDist) {
             closestDist = d;
             hoveredNode = n;
           }
         }
 
         if (hoveredNode) {
-          sliderPanelOpen = true;
           syncHoverPanel(hoveredNode);
         } else if (autoSliderEnabled && !prefersReduced && SLIDER_ORDER.length > 0) {
           if (now - lastSliderTick >= SLIDER_INTERVAL_MS) {
             lastSliderTick = now;
             sliderIndex = (sliderIndex + 1) % SLIDER_ORDER.length;
-            if (sliderPanelOpen) {
+            headlineIndex = (headlineIndex + 1) % HERO_HEADLINES.length;
+            applyAutoHeroHeadline(headlineIndex);
+            if (userOpenedPanel && selectedNodeId) {
               openNodePanel(SLIDER_ORDER[sliderIndex]);
             }
           }
@@ -1251,10 +1419,8 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
           }
         }
 
-        const minX = 48;
-        const maxX = Math.max(minX + 120, width - 48);
-        const minY = Math.max(96, viewH * 0.1);
-        const maxY = Math.max(minY + 140, viewH * 0.88);
+        const minY = Math.max(105, viewH * 0.12);
+        const maxY = Math.max(minY + 140, viewH * 0.86);
 
         for (const n of nodes) {
           if (!prefersReduced && n.variants && n.variants.length > 1) {
@@ -1283,32 +1449,33 @@ const tiles = Array.from({ length: cols * rows }, (_, index) => {
             const nvx = n.vx * cosT - n.vy * sinT;
             const nvy = n.vx * sinT + n.vy * cosT;
 
-            const damp = isHovered ? 0.35 : 1;
+            const damp = isHovered ? 0.3 : 1;
             n.vx = nvx;
             n.vy = nvy;
             n.x += n.vx * damp;
             n.y += n.vy * damp;
 
-            if (n.x < minX) {
-              n.x = minX;
+            const bounds = getNodeBounds(n, minY, maxY);
+            if (n.x < bounds.minX) {
+              n.x = bounds.minX;
               n.vx = Math.abs(n.vx);
-            } else if (n.x > maxX) {
-              n.x = maxX;
+            } else if (n.x > bounds.maxX) {
+              n.x = bounds.maxX;
               n.vx = -Math.abs(n.vx);
             }
 
-            if (n.y < minY) {
-              n.y = minY;
+            if (n.y < bounds.minY) {
+              n.y = bounds.minY;
               n.vy = Math.abs(n.vy);
-            } else if (n.y > maxY) {
-              n.y = maxY;
+            } else if (n.y > bounds.maxY) {
+              n.y = bounds.maxY;
               n.vy = -Math.abs(n.vy);
             }
           }
         }
 
         if (!prefersReduced) {
-          resolveSphereCollisions(minX, maxX, minY, maxY);
+          resolveSphereCollisions(minY, maxY);
         }
 
         for (const e of edges) {

@@ -134,10 +134,10 @@ const processSteps = [
   data-como-trabajamos
   class="relative bg-white text-[#05070E] overflow-x-clip"
 >
-  <!-- Encabezado fijo: aparece durante la transición y se difumina/desaparece al entrar ORGANIZAMOS -->
+  <!-- Encabezado fijo: solo activo dentro de la pista de transición -->
   <div
     data-instant-white-header
-    class="fixed inset-0 z-30 flex items-center justify-center px-4 sm:px-6 lg:px-8 text-center opacity-0 pointer-events-none transition-[filter,transform] duration-150 will-change-[opacity,filter,transform]"
+    class="fixed inset-0 z-30 flex items-center justify-center px-4 sm:px-6 lg:px-8 text-center opacity-0 pointer-events-none will-change-[opacity,transform]"
   >
     <div
       class="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-[#05070E]/12 -translate-x-1/2 pointer-events-none"
@@ -145,7 +145,7 @@ const processSteps = [
     ></div>
 
     <div class="relative z-10 max-w-3xl mx-auto">
-      <div class="inline-flex items-center justify-center rounded-full bg-[#eef2f7]/90 border border-[#05070E]/10 px-4 py-1.5 mb-6">
+      <div class="inline-flex items-center justify-center rounded-full bg-[#eef2f7]/95 border border-[#05070E]/10 px-4 py-1.5 mb-6">
         <span class="text-[11px] sm:text-xs font-mono font-semibold uppercase tracking-[0.16em] text-[#05070E]/85">
           TRABAJEMOS JUNTOS · CLARIDAD DE RUTA
         </span>
@@ -1697,35 +1697,31 @@ const processSteps = [
 
         if (track) {
           const rect = track.getBoundingClientRect();
+          const inActiveTransition = rect.top < vh * 0.55 && rect.bottom > vh * 0.18;
           const totalDist = Math.max(1, rect.height - vh * 0.25);
-          const rawProgress = (vh * 0.85 - rect.top) / totalDist;
-          const baseProgress = Math.min(1, Math.max(0, rawProgress));
+          const rawProgress = (vh * 0.55 - rect.top) / totalDist;
+          const baseProgress = inActiveTransition ? Math.min(1, Math.max(0, rawProgress)) : 0;
 
-          const whiteFactor = Math.min(1, Math.max(0, (baseProgress - 0.32) / 0.55));
-          const textBlend = Math.min(1, Math.max(0, (whiteFactor - 0.12) / 0.55));
-          const noisePeak = Math.sin(Math.min(1, baseProgress / 0.85) * Math.PI);
+          const whiteFactor = inActiveTransition ? Math.min(1, Math.max(0, (baseProgress - 0.22) / 0.55)) : 0;
+          const textBlend = inActiveTransition ? Math.min(1, Math.max(0, (whiteFactor - 0.1) / 0.5)) : 0;
+          const noisePeak = inActiveTransition ? Math.sin(Math.min(1, baseProgress / 0.85) * Math.PI) : 0;
           const fadeOutNoise = 1 - Math.min(1, Math.max(0, (textBlend - 0.55) / 0.45));
           const noiseOpacity = Math.max(0, noisePeak * fadeOutNoise * 0.52);
 
-          // Difumina y desaparece el encabezado fijo cuando ORGANIZAMOS entra hacia la mitad/arriba de la pantalla
           let exitFactor = 0;
           if (whiteSectionContent) {
             const wRect = whiteSectionContent.getBoundingClientRect();
-            exitFactor = Math.min(1, Math.max(0, (vh * 0.72 - wRect.top) / (vh * 0.36)));
-          } else if (rect.bottom < vh * 0.55) {
-            exitFactor = Math.min(1, Math.max(0, (vh * 0.55 - rect.bottom) / (vh * 0.25)));
+            exitFactor = Math.min(1, Math.max(0, (vh * 0.85 - wRect.top) / (vh * 0.22)));
           }
 
-          const finalHeaderOpacity = Math.max(0, textBlend * (1 - exitFactor));
-          const stillInTransitionBand = rect.top < vh * 0.75 && finalHeaderOpacity > 0.01;
+          const finalHeaderOpacity = inActiveTransition ? Math.max(0, textBlend * (1 - exitFactor)) : 0;
 
           if (whiteWash) whiteWash.style.opacity = whiteFactor.toFixed(3);
-          if (tvNoise) tvNoise.style.opacity = rect.top < vh * 0.65 && rect.bottom > vh * 0.12 ? noiseOpacity.toFixed(3) : "0";
+          if (tvNoise) tvNoise.style.opacity = inActiveTransition ? noiseOpacity.toFixed(3) : "0";
           if (instantHeader) {
-            instantHeader.style.opacity = stillInTransitionBand ? finalHeaderOpacity.toFixed(3) : "0";
-            const blurPx = (exitFactor * 12).toFixed(1);
-            const liftPx = (-exitFactor * 20).toFixed(1);
-            instantHeader.style.filter = exitFactor > 0 ? `blur(${blurPx}px)` : "none";
+            instantHeader.style.opacity = finalHeaderOpacity.toFixed(3);
+            const liftPx = (-exitFactor * 16).toFixed(1);
+            instantHeader.style.filter = "none";
             instantHeader.style.transform = `translate3d(0, ${liftPx}px, 0)`;
           }
         }
